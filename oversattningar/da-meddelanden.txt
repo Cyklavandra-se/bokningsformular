@@ -1,0 +1,77 @@
+Sender's message was sent successfully
+Tak, din bookingforespørgsel er sendt. Vi vender tilbage så hurtigt som muligt.
+
+Sender's message failed to send
+Der opstod en fejl, da vi forsøgte at sende din bookingforespørgsel. Skriv venligst til os på: info@cyklavandra.se
+
+Validation errors occurred
+Et eller flere felter indeholder en fejl. Kontroller og prøv igen.
+
+Submission was referred to as spam
+Der opstod en fejl, da vi forsøgte at sende din besked. Prøv igen senere.
+
+There are terms that the sender must accept
+Du skal acceptere vilkårene, før du sender din besked.
+
+There is a field that the sender must fill in
+Feltet er obligatorisk.
+
+There is a field with input that is longer than the maximum allowed length
+Feltet er for langt.
+
+There is a field with input that is shorter than the minimum allowed length
+Feltet er for kort.
+
+There is a field with an invalid email address
+Angiv en gyldig e-mailadresse.
+
+There is a field with an invalid phone number
+Angiv et gyldigt telefonnummer.
+
+There is a field with an invalid number
+Angiv et gyldigt tal.
+
+There is a field with an invalid date
+Angiv en gyldig dato.
+
+Uploading a file fails for any reason
+Der opstod en ukendt fejl ved upload af filen.
+
+Uploaded file is not allowed for file type
+Du har ikke tilladelse til at uploade filer af denne type.
+
+Uploaded file is too large
+Filen er for stor.
+
+Uploading a file fails for PHP error
+Der opstod en fejl ved upload af filen.
+
+Email address that the sender entered is invalid
+E-mailadressen er ugyldig – der mangler sandsynligvis et punktum.
+
+URL that the sender entered is invalid
+URL'en er ugyldig.
+
+Telephone number that the sender entered is invalid
+Telefonnummeret er ugyldigt.
+
+Date format that the sender entered is invalid
+Datoformatet er forkert.
+
+Date is earlier than minimum limit
+Ankomstdatoen skal være mindst 7 dage frem i tiden.
+
+Date is later than maximum limit
+Datoen er efter den senest tilladte.
+
+Number format that the sender entered is invalid
+Talformatet er ugyldigt.
+
+Number is smaller than minimum limit
+Angiv en højde mellem 100 og 220 cm.
+
+Number is larger than maximum limit
+Angiv en højde mellem 100 og 220 cm.
+
+Sender does not enter the correct answer to the quiz
+Svaret på quizzen er forkert.

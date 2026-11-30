@@ -1,0 +1,77 @@
+Sender's message was sent successfully
+Kiitos, varauspyyntönne on lähetetty. Palaamme asiaan mahdollisimman pian.
+
+Sender's message failed to send
+Varauspyynnön lähettämisessä tapahtui virhe. Kirjoittakaa meille osoitteeseen: info@cyklavandra.se
+
+Validation errors occurred
+Yhdessä tai useammassa kentässä on virhe. Tarkistakaa tiedot ja yrittäkää uudelleen.
+
+Submission was referred to as spam
+Viestin lähettämisessä tapahtui virhe. Yrittäkää myöhemmin uudelleen.
+
+There are terms that the sender must accept
+Teidän on hyväksyttävä ehdot ennen lähettämistä.
+
+There is a field that the sender must fill in
+Kenttä on pakollinen.
+
+There is a field with input that is longer than the maximum allowed length
+Kentän sisältö on liian pitkä.
+
+There is a field with input that is shorter than the minimum allowed length
+Kentän sisältö on liian lyhyt.
+
+There is a field with an invalid email address
+Antakaa kelvollinen sähköpostiosoite.
+
+There is a field with an invalid phone number
+Antakaa kelvollinen puhelinnumero.
+
+There is a field with an invalid number
+Antakaa kelvollinen numero.
+
+There is a field with an invalid date
+Antakaa kelvollinen päivämäärä.
+
+Uploading a file fails for any reason
+Tiedoston lataamisessa tapahtui tuntematon virhe.
+
+Uploaded file is not allowed for file type
+Tämän tyyppisten tiedostojen lataaminen ei ole sallittua.
+
+Uploaded file is too large
+Tiedosto on liian suuri.
+
+Uploading a file fails for PHP error
+Tiedoston lataamisessa tapahtui virhe.
+
+Email address that the sender entered is invalid
+Sähköpostiosoite ei kelpaa – siitä puuttuu todennäköisesti piste.
+
+URL that the sender entered is invalid
+URL-osoite ei kelpaa.
+
+Telephone number that the sender entered is invalid
+Puhelinnumero ei kelpaa.
+
+Date format that the sender entered is invalid
+Päivämäärän muoto on virheellinen.
+
+Date is earlier than minimum limit
+Saapumispäivän on oltava vähintään 7 päivän päässä.
+
+Date is later than maximum limit
+Päivämäärä on myöhäisempi kuin sallittu.
+
+Number format that the sender entered is invalid
+Numeron muoto ei kelpaa.
+
+Number is smaller than minimum limit
+Antakaa pituus väliltä 100–220 cm.
+
+Number is larger than maximum limit
+Antakaa pituus väliltä 100–220 cm.
+
+Sender does not enter the correct answer to the quiz
+Vastaus kysymykseen on väärä.

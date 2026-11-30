@@ -1,0 +1,42 @@
+Ämne (Subject):
+BÓKUN [_post_title]
+
+Meddelande (Message body):
+Halló [mc4wp-FNAME]!
+
+Þetta er sjálfvirk staðfesting á því að við höfum tekið við bókun þinni á [_post_title].
+Við athugum nú hvort pláss sé laust og höfum samband með staðfestingu eins fljótt og auðið er.
+
+Upplýsingarnar þínar:
+
+Nafn: [mc4wp-FNAME] [mc4wp-LNAME]
+Netfang: [your-email]
+Sími: [telefon]
+Heimilisfang: [hemadress], [postnummer] [ort]
+Ferð: [_post_url]
+Komudagur: [datum]
+Fjöldi ferðalanga: [antal]
+[cvb-rum]Gistiflokkur: [rumskategori]
+[/cvb-rum]Afsláttarkóði/Gjafakort: [rabattkod]
+[cvb-stold]Þjófnaðartrygging: [cykelforsakring]
+[/cvb-stold][cvb-assistans]Aðstoðartrygging: [assistansforsakring]
+[/cvb-assistans]
+Ferðalangar:
+[mc4wp-FNAME] [mc4wp-LNAME][cvb-cykel], [langd-1] cm, [cykel-1], hjálmur: [hjalm-1][/cvb-cykel][resenar-2]
+[namn-2][cvb-cykel], [langd-2] cm, [cykel-2], hjálmur: [hjalm-2][/cvb-cykel][fakturaadress-2] (sérstakur reikningur: [gatuadress-2], [postnummer-2] [ort-2], [epost-2])[/fakturaadress-2][/resenar-2][resenar-3]
+[namn-3][cvb-cykel], [langd-3] cm, [cykel-3], hjálmur: [hjalm-3][/cvb-cykel][fakturaadress-3] (sérstakur reikningur: [gatuadress-3], [postnummer-3] [ort-3], [epost-3])[/fakturaadress-3][/resenar-3][resenar-4]
+[namn-4][cvb-cykel], [langd-4] cm, [cykel-4], hjálmur: [hjalm-4][/cvb-cykel][fakturaadress-4] (sérstakur reikningur: [gatuadress-4], [postnummer-4] [ort-4], [epost-4])[/fakturaadress-4][/resenar-4][resenar-5]
+[namn-5][cvb-cykel], [langd-5] cm, [cykel-5], hjálmur: [hjalm-5][/cvb-cykel][fakturaadress-5] (sérstakur reikningur: [gatuadress-5], [postnummer-5] [ort-5], [epost-5])[/fakturaadress-5][/resenar-5][resenar-6]
+[namn-6][cvb-cykel], [langd-6] cm, [cykel-6], hjálmur: [hjalm-6][/cvb-cykel][fakturaadress-6] (sérstakur reikningur: [gatuadress-6], [postnummer-6] [ort-6], [epost-6])[/fakturaadress-6][/resenar-6][resenar-7]
+[namn-7][cvb-cykel], [langd-7] cm, [cykel-7], hjálmur: [hjalm-7][/cvb-cykel][fakturaadress-7] (sérstakur reikningur: [gatuadress-7], [postnummer-7] [ort-7], [epost-7])[/fakturaadress-7][/resenar-7][resenar-8]
+[namn-8][cvb-cykel], [langd-8] cm, [cykel-8], hjálmur: [hjalm-8][/cvb-cykel][fakturaadress-8] (sérstakur reikningur: [gatuadress-8], [postnummer-8] [ort-8], [epost-8])[/fakturaadress-8][/resenar-8]
+
+Aðrar upplýsingar:
+[ovrig-info]
+
+[cvb-hjalm-nej]Athugið að birginn er ekki með hjálma til leigu og að þið þurfið að taka þá með ykkur sjálf.
+
+[/cvb-hjalm-nej]Bókunin er bindandi ef pláss er laust. Ef ekkert pláss er á óskaðri dagsetningu höfum við samband við ykkur með tillögur að öðrum kostum.
+
+Kær kveðja
+Cykla & Vandra

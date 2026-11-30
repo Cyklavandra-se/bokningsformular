@@ -1,0 +1,42 @@
+Ämne (Subject):
+BOOKING [_post_title]
+
+Meddelande (Message body):
+Hej [mc4wp-FNAME]!
+
+Dette er en automatisk bekræftelse på, at vi har modtaget din booking af [_post_title].
+Vi kontrollerer nu tilgængeligheden og vender tilbage med en bekræftelse så hurtigt som muligt.
+
+Dine oplysninger:
+
+Navn: [mc4wp-FNAME] [mc4wp-LNAME]
+E-mailadresse: [your-email]
+Telefon: [telefon]
+Adresse: [hemadress], [postnummer] [ort]
+Rejse: [_post_url]
+Ankomstdato: [datum]
+Antal rejsende: [antal]
+[cvb-rum]Indkvarteringskategori: [rumskategori]
+[/cvb-rum]Rabatkode/Gavekort: [rabattkod]
+[cvb-stold]Tyveriforsikring: [cykelforsakring]
+[/cvb-stold][cvb-assistans]Assistanceforsikring: [assistansforsakring]
+[/cvb-assistans]
+Rejsende:
+[mc4wp-FNAME] [mc4wp-LNAME][cvb-cykel], [langd-1] cm, [cykel-1], hjelm: [hjalm-1][/cvb-cykel][resenar-2]
+[namn-2][cvb-cykel], [langd-2] cm, [cykel-2], hjelm: [hjalm-2][/cvb-cykel][fakturaadress-2] (separat faktura: [gatuadress-2], [postnummer-2] [ort-2], [epost-2])[/fakturaadress-2][/resenar-2][resenar-3]
+[namn-3][cvb-cykel], [langd-3] cm, [cykel-3], hjelm: [hjalm-3][/cvb-cykel][fakturaadress-3] (separat faktura: [gatuadress-3], [postnummer-3] [ort-3], [epost-3])[/fakturaadress-3][/resenar-3][resenar-4]
+[namn-4][cvb-cykel], [langd-4] cm, [cykel-4], hjelm: [hjalm-4][/cvb-cykel][fakturaadress-4] (separat faktura: [gatuadress-4], [postnummer-4] [ort-4], [epost-4])[/fakturaadress-4][/resenar-4][resenar-5]
+[namn-5][cvb-cykel], [langd-5] cm, [cykel-5], hjelm: [hjalm-5][/cvb-cykel][fakturaadress-5] (separat faktura: [gatuadress-5], [postnummer-5] [ort-5], [epost-5])[/fakturaadress-5][/resenar-5][resenar-6]
+[namn-6][cvb-cykel], [langd-6] cm, [cykel-6], hjelm: [hjalm-6][/cvb-cykel][fakturaadress-6] (separat faktura: [gatuadress-6], [postnummer-6] [ort-6], [epost-6])[/fakturaadress-6][/resenar-6][resenar-7]
+[namn-7][cvb-cykel], [langd-7] cm, [cykel-7], hjelm: [hjalm-7][/cvb-cykel][fakturaadress-7] (separat faktura: [gatuadress-7], [postnummer-7] [ort-7], [epost-7])[/fakturaadress-7][/resenar-7][resenar-8]
+[namn-8][cvb-cykel], [langd-8] cm, [cykel-8], hjelm: [hjalm-8][/cvb-cykel][fakturaadress-8] (separat faktura: [gatuadress-8], [postnummer-8] [ort-8], [epost-8])[/fakturaadress-8][/resenar-8]
+
+Øvrig info:
+[ovrig-info]
+
+[cvb-hjalm-nej]Bemærk, at leverandøren ikke har hjelme til leje, og at I selv skal medbringe dem.
+
+[/cvb-hjalm-nej]Bookingen er bindende, hvis der er plads. Hvis der ikke er plads på den ønskede dato, kontakter vi jer med forslag til alternativer.
+
+Venlig hilsen
+Cykla & Vandra

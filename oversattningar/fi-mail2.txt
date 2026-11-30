@@ -1,0 +1,42 @@
+Ämne (Subject):
+VARAUS [_post_title]
+
+Meddelande (Message body):
+Hei [mc4wp-FNAME]!
+
+Tämä on automaattinen vahvistus siitä, että olemme vastaanottaneet varauksesi: [_post_title].
+Tarkistamme nyt saatavuuden ja palaamme asiaan vahvistuksen kanssa mahdollisimman pian.
+
+Tietosi:
+
+Nimi: [mc4wp-FNAME] [mc4wp-LNAME]
+Sähköpostiosoite: [your-email]
+Puhelin: [telefon]
+Osoite: [hemadress], [postnummer] [ort]
+Matka: [_post_url]
+Saapumispäivä: [datum]
+Matkustajien määrä: [antal]
+[cvb-rum]Majoitusluokka: [rumskategori]
+[/cvb-rum]Alennuskoodi/Lahjakortti: [rabattkod]
+[cvb-stold]Varkausvakuutus: [cykelforsakring]
+[/cvb-stold][cvb-assistans]Tiepalveluvakuutus: [assistansforsakring]
+[/cvb-assistans]
+Matkustajat:
+[mc4wp-FNAME] [mc4wp-LNAME][cvb-cykel], [langd-1] cm, [cykel-1], kypärä: [hjalm-1][/cvb-cykel][resenar-2]
+[namn-2][cvb-cykel], [langd-2] cm, [cykel-2], kypärä: [hjalm-2][/cvb-cykel][fakturaadress-2] (erillinen lasku: [gatuadress-2], [postnummer-2] [ort-2], [epost-2])[/fakturaadress-2][/resenar-2][resenar-3]
+[namn-3][cvb-cykel], [langd-3] cm, [cykel-3], kypärä: [hjalm-3][/cvb-cykel][fakturaadress-3] (erillinen lasku: [gatuadress-3], [postnummer-3] [ort-3], [epost-3])[/fakturaadress-3][/resenar-3][resenar-4]
+[namn-4][cvb-cykel], [langd-4] cm, [cykel-4], kypärä: [hjalm-4][/cvb-cykel][fakturaadress-4] (erillinen lasku: [gatuadress-4], [postnummer-4] [ort-4], [epost-4])[/fakturaadress-4][/resenar-4][resenar-5]
+[namn-5][cvb-cykel], [langd-5] cm, [cykel-5], kypärä: [hjalm-5][/cvb-cykel][fakturaadress-5] (erillinen lasku: [gatuadress-5], [postnummer-5] [ort-5], [epost-5])[/fakturaadress-5][/resenar-5][resenar-6]
+[namn-6][cvb-cykel], [langd-6] cm, [cykel-6], kypärä: [hjalm-6][/cvb-cykel][fakturaadress-6] (erillinen lasku: [gatuadress-6], [postnummer-6] [ort-6], [epost-6])[/fakturaadress-6][/resenar-6][resenar-7]
+[namn-7][cvb-cykel], [langd-7] cm, [cykel-7], kypärä: [hjalm-7][/cvb-cykel][fakturaadress-7] (erillinen lasku: [gatuadress-7], [postnummer-7] [ort-7], [epost-7])[/fakturaadress-7][/resenar-7][resenar-8]
+[namn-8][cvb-cykel], [langd-8] cm, [cykel-8], kypärä: [hjalm-8][/cvb-cykel][fakturaadress-8] (erillinen lasku: [gatuadress-8], [postnummer-8] [ort-8], [epost-8])[/fakturaadress-8][/resenar-8]
+
+Muuta tietoa:
+[ovrig-info]
+
+[cvb-hjalm-nej]Huomatkaa, että palveluntarjoajalla ei ole kypäriä vuokrattavana, joten teidän on otettava omat kypärät mukaan.
+
+[/cvb-hjalm-nej]Varaus on sitova, jos tilaa on. Jos toivottuna päivänä ei ole tilaa, otamme yhteyttä ja ehdotamme vaihtoehtoja.
+
+Ystävällisin terveisin
+Cykla & Vandra

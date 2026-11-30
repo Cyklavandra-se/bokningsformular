@@ -1,0 +1,77 @@
+Sender's message was sent successfully
+Takk, bókunarbeiðnin ykkar hefur verið send. Við höfum samband eins fljótt og auðið er.
+
+Sender's message failed to send
+Villa kom upp þegar bókunarbeiðnin var send. Vinsamlegast skrifið okkur á: info@cyklavandra.se
+
+Validation errors occurred
+Einn eða fleiri reitir innihalda villu. Athugið og reynið aftur.
+
+Submission was referred to as spam
+Villa kom upp þegar skilaboðin voru send. Reynið aftur síðar.
+
+There are terms that the sender must accept
+Þið verðið að samþykkja skilmálana áður en þið sendið.
+
+There is a field that the sender must fill in
+Þessi reitur er nauðsynlegur.
+
+There is a field with input that is longer than the maximum allowed length
+Textinn í reitnum er of langur.
+
+There is a field with input that is shorter than the minimum allowed length
+Textinn í reitnum er of stuttur.
+
+There is a field with an invalid email address
+Sláið inn gilt netfang.
+
+There is a field with an invalid phone number
+Sláið inn gilt símanúmer.
+
+There is a field with an invalid number
+Sláið inn gilda tölu.
+
+There is a field with an invalid date
+Sláið inn gilda dagsetningu.
+
+Uploading a file fails for any reason
+Óþekkt villa kom upp þegar skránni var hlaðið upp.
+
+Uploaded file is not allowed for file type
+Ekki er leyfilegt að hlaða upp skrám af þessari gerð.
+
+Uploaded file is too large
+Skráin er of stór.
+
+Uploading a file fails for PHP error
+Villa kom upp þegar skránni var hlaðið upp.
+
+Email address that the sender entered is invalid
+Netfangið er ógilt – líklega vantar punkt.
+
+URL that the sender entered is invalid
+Vefslóðin er ógild.
+
+Telephone number that the sender entered is invalid
+Símanúmerið er ógilt.
+
+Date format that the sender entered is invalid
+Snið dagsetningarinnar er rangt.
+
+Date is earlier than minimum limit
+Komudagurinn verður að vera að minnsta kosti 7 dögum fram í tímann.
+
+Date is later than maximum limit
+Dagsetningin er seinna en leyfilegt er.
+
+Number format that the sender entered is invalid
+Talnasniðið er ógilt.
+
+Number is smaller than minimum limit
+Sláið inn hæð á bilinu 100–220 cm.
+
+Number is larger than maximum limit
+Sláið inn hæð á bilinu 100–220 cm.
+
+Sender does not enter the correct answer to the quiz
+Svarið við spurningunni er rangt.

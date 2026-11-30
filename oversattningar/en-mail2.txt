@@ -1,0 +1,42 @@
+Ämne (Subject):
+BOOKING [_post_title]
+
+Meddelande (Message body):
+Hello [mc4wp-FNAME],
+
+This is an automatic confirmation that we have received your booking of [_post_title].
+We are now checking availability and will get back to you with a confirmation as soon as possible.
+
+Your details:
+
+Name: [mc4wp-FNAME] [mc4wp-LNAME]
+Email address: [your-email]
+Telephone: [telefon]
+Address: [hemadress], [postnummer] [ort]
+Tour: [_post_url]
+Arrival date: [datum]
+Number of travellers: [antal]
+[cvb-rum]Accommodation category: [rumskategori]
+[/cvb-rum]Discount code/Gift card: [rabattkod]
+[cvb-stold]Theft insurance: [cykelforsakring]
+[/cvb-stold][cvb-assistans]Assistance insurance: [assistansforsakring]
+[/cvb-assistans]
+Travellers:
+[mc4wp-FNAME] [mc4wp-LNAME][cvb-cykel], [langd-1] cm, [cykel-1], helmet: [hjalm-1][/cvb-cykel][resenar-2]
+[namn-2][cvb-cykel], [langd-2] cm, [cykel-2], helmet: [hjalm-2][/cvb-cykel][fakturaadress-2] (separate invoice: [gatuadress-2], [postnummer-2] [ort-2], [epost-2])[/fakturaadress-2][/resenar-2][resenar-3]
+[namn-3][cvb-cykel], [langd-3] cm, [cykel-3], helmet: [hjalm-3][/cvb-cykel][fakturaadress-3] (separate invoice: [gatuadress-3], [postnummer-3] [ort-3], [epost-3])[/fakturaadress-3][/resenar-3][resenar-4]
+[namn-4][cvb-cykel], [langd-4] cm, [cykel-4], helmet: [hjalm-4][/cvb-cykel][fakturaadress-4] (separate invoice: [gatuadress-4], [postnummer-4] [ort-4], [epost-4])[/fakturaadress-4][/resenar-4][resenar-5]
+[namn-5][cvb-cykel], [langd-5] cm, [cykel-5], helmet: [hjalm-5][/cvb-cykel][fakturaadress-5] (separate invoice: [gatuadress-5], [postnummer-5] [ort-5], [epost-5])[/fakturaadress-5][/resenar-5][resenar-6]
+[namn-6][cvb-cykel], [langd-6] cm, [cykel-6], helmet: [hjalm-6][/cvb-cykel][fakturaadress-6] (separate invoice: [gatuadress-6], [postnummer-6] [ort-6], [epost-6])[/fakturaadress-6][/resenar-6][resenar-7]
+[namn-7][cvb-cykel], [langd-7] cm, [cykel-7], helmet: [hjalm-7][/cvb-cykel][fakturaadress-7] (separate invoice: [gatuadress-7], [postnummer-7] [ort-7], [epost-7])[/fakturaadress-7][/resenar-7][resenar-8]
+[namn-8][cvb-cykel], [langd-8] cm, [cykel-8], helmet: [hjalm-8][/cvb-cykel][fakturaadress-8] (separate invoice: [gatuadress-8], [postnummer-8] [ort-8], [epost-8])[/fakturaadress-8][/resenar-8]
+
+Other information:
+[ovrig-info]
+
+[cvb-hjalm-nej]Please note that the supplier does not have helmets for hire, so you will need to bring your own.
+
+[/cvb-hjalm-nej]The booking is binding if places are available. If there are no places on the requested date, we will contact you with suggestions for alternatives.
+
+Kind regards
+Cykla & Vandra

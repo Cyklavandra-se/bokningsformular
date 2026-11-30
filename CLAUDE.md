@@ -79,6 +79,7 @@ WordPress-tillägg för cyklavandra.se. Det låter **ett** bokningsformulär i C
 - **Del 2 borttagen 2026-11-25** (Pär, efter uppdatering till 1.20.0): provbokning på norska gav norska värden i bekräftelsen till kunden och svenska i mailet till oss. Nu gör alltså `swedish_mail_value()` ensam värdena svenska i Mail (1), och Flamingo sparar värdena på kundens språk. Snippetens del 1 (svensk mall) och 3 (`Språk:`) finns kvar och behövs.
 - **Mailmallarnas översättningar:** `compare_mail()` (i `translation_issues()`) jämför taggarna i översättningens Mail (2) (`_mail_2`) med originalets: taggar som saknas (t.ex. översatta `[cvb-…]` eller `[hjalm-1]`) och `[cvb-…]`-block som inte stängs. Mail (1) jämförs inte (snippeten använder den svenska).
 - **CF7 Skins:** `compare_skin()` varnar när översättningen inte har originalets `cf7s_style` (metanyckeln är inte kontrollerad på sajten; finns den inte blir det ingen varning).
+- **Färdiga översättningar** (Pär, 2026-11-30): `oversattningar/` har formulär, Mail (2) och meddelanden för da, fi, en och is att klistra in i CF7 (se `oversattningar/LASMIG.md`). Genererade från de svenska mallarna och kontrollerade med `compare_structure()`/`compare_mail()`. Bokningssidans adresser: da `/da/information/booking/`, fi `/fi/tietoa/varaus/`, en `/en/information/booking/`, is `/is/upplysingar/bokun/`.
 - `message()`: svenska, norska, danska (`da`), finska (`fi`), isländska (`is`, 1.20.1), annars engelska. Isländska lades till som dolt språk 2026-11-30.
 
 ## Uppdateringar (`updater.php`)
