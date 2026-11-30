@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.20.2
+ * Version: 1.20.3
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -236,6 +236,7 @@ final class CV_Bokningsval {
 		add_filter( 'wpcf7_mail_components', array( __CLASS__, 'filter_mail_components' ), 20 );
 		add_filter( 'wpcf7_mail_tag_replaced', array( __CLASS__, 'swedish_mail_value' ), 20, 4 );
 		add_filter( 'gettext_contact-form-7', array( __CLASS__, 'cf7_missing_translations' ), 10, 2 );
+		add_filter( 'wpcf7_form_elements', array( __CLASS__, 'cf7_missing_translations_html' ), 40 );
 		foreach ( array( 'email', 'email*', 'text', 'text*' ) as $type ) {
 			add_filter( 'wpcf7_validate_' . $type, array( __CLASS__, 'validate_field' ), 20, 2 );
 		}
@@ -572,21 +573,61 @@ final class CV_Bokningsval {
 	);
 
 	public static function cf7_missing_translations( $translation, $text ) {
-		if ( $translation !== $text ) {
+		if ( html_entity_decode( (string) $translation ) !== html_entity_decode( (string) $text ) ) {
 			return $translation; // CF7 har redan en översättning.
 		}
-		$locale = '';
+		$extra = self::extra_translations();
+		return isset( $extra[ $text ] ) ? $extra[ $text ] : $translation;
+	}
+
+	/**
+	 * Samma texter bytta direkt i formulärets HTML (wpcf7_form_elements), om
+	 * översättningen via gettext inte slog igenom (2026-11-30: isländska sidan
+	 * visade fortfarande "—Please choose an option—" med 1.20.2 och CF7 6.2.6).
+	 */
+	public static function cf7_missing_translations_html( $html ) {
+		foreach ( self::extra_translations() as $en => $local ) {
+			$html = str_replace(
+				array( '>' . $en . '<', '>' . html_entity_decode( $en, ENT_QUOTES, 'UTF-8' ) . '<' ),
+				'>' . $local . '<',
+				$html
+			);
+		}
+		return $html;
+	}
+
+	/** Extra översättningar för det språk formuläret visas på, eller en tom lista. */
+	public static function extra_translations() {
+		foreach ( self::current_languages() as $lang ) {
+			if ( isset( self::CF7_EXTRA_TRANSLATIONS[ $lang ] ) ) {
+				return self::CF7_EXTRA_TRANSLATIONS[ $lang ];
+			}
+		}
+		return array();
+	}
+
+	/** Möjliga språk (två bokstäver): WPML:s aktuella språk, formulärets språk och WordPress språk. */
+	public static function current_languages() {
+		$langs = array( (string) apply_filters( 'wpml_current_language', null ) );
 		if ( class_exists( 'WPCF7_ContactForm' ) ) {
 			$form = WPCF7_ContactForm::get_current();
 			if ( $form && method_exists( $form, 'locale' ) ) {
-				$locale = (string) $form->locale();
+				$langs[] = (string) $form->locale();
 			}
 		}
-		if ( '' === $locale && function_exists( 'get_locale' ) ) {
-			$locale = (string) get_locale();
+		if ( function_exists( 'determine_locale' ) ) {
+			$langs[] = (string) determine_locale();
+		} elseif ( function_exists( 'get_locale' ) ) {
+			$langs[] = (string) get_locale();
 		}
-		$lang = strtolower( substr( $locale, 0, 2 ) );
-		return isset( self::CF7_EXTRA_TRANSLATIONS[ $lang ][ $text ] ) ? self::CF7_EXTRA_TRANSLATIONS[ $lang ][ $text ] : $translation;
+		$out = array();
+		foreach ( $langs as $l ) {
+			$l = strtolower( substr( $l, 0, 2 ) );
+			if ( '' !== $l && ! in_array( $l, $out, true ) ) {
+				$out[] = $l;
+			}
+		}
+		return $out;
 	}
 
 	/** Felmeddelandet på formulärets språk (_wpcf7_locale): svenska, norska, danska, finska, isländska, annars engelska. */

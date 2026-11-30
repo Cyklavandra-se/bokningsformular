@@ -136,6 +136,16 @@ $GLOBALS['test_locale'] = 'da_DK';
 ok( '&#8212;Vælg venligst en mulighed&#8212;' === CV_Bokningsval::cf7_missing_translations( '&#8212;Vælg venligst en mulighed&#8212;', $blank ), 'danska: CF7:s översättning behålls' );
 $GLOBALS['test_locale'] = 'en_US';
 ok( $blank === CV_Bokningsval::cf7_missing_translations( $blank, $blank ), 'engelska: oförändrad' );
+$opt = '<select name="cykel-1"><option value="">&#8212;Please choose an option&#8212;</option><option value="Rafhjól">Rafhjól</option></select>';
+$GLOBALS['test_locale'] = 'sv_SE';
+$GLOBALS['filter_returns']['wpml_current_language'] = 'is';
+ok( false !== strpos( CV_Bokningsval::cf7_missing_translations_html( $opt ), '<option value="">&#8212;Veljið valkost&#8212;</option>' ), 'HTML: isländska via WPML:s språk' );
+ok( false !== strpos( CV_Bokningsval::cf7_missing_translations_html( str_replace( '&#8212;', '—', $opt ) ), '>&#8212;Veljið valkost&#8212;<' ), 'HTML: även med tecknet — i stället för &#8212;' );
+$GLOBALS['filter_returns']['wpml_current_language'] = 'da';
+ok( $opt === CV_Bokningsval::cf7_missing_translations_html( $opt ), 'HTML: danska sidor rörs inte' );
+$GLOBALS['filter_returns']['wpml_current_language'] = 'is';
+ok( '&#8212;Veljið valkost&#8212;' === CV_Bokningsval::cf7_missing_translations( '—Please choose an option—', $blank ), 'gettext: samma engelska text med tecknet — räknas som oöversatt' );
+unset( $GLOBALS['filter_returns']['wpml_current_language'] );
 
 echo $fel ? "\n$fel FEL\n" : "\nAlla OK\n";
 exit( $fel ? 1 : 0 );
