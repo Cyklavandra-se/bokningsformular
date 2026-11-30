@@ -8,7 +8,7 @@ Färdiga texter att klistra in i Contact Form 7, i formulärets översättning t
 | `xx-mail2.txt` | Fliken **Mail**, avsnittet **Mail (2)**: ämnesraden och meddelandetexten |
 | `xx-meddelanden.txt` | Fliken **Messages**: rubriken i filen är fältets engelska namn i CF7, raden under är texten |
 
-Språk: `da` (danska), `fi` (finska), `en` (engelska), `is` (isländska). Norska finns redan på sajten.
+Språk: `no` (norska, bara formuläret: återskapat 2026-11-30 från sajtens norska sidor med rättade länkar och "grupper"), `da` (danska), `fi` (finska), `en` (engelska), `is` (isländska).
 
 Strukturen är kontrollerad med tilläggets `compare_structure()` och `compare_mail()`: samma fält, samma ordning och samma antal alternativ som det svenska formuläret, och alla taggar i Mail (2). Ändras det svenska formuläret måste filerna göras om.
 
