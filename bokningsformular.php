@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.20.0
+ * Version: 1.20.1
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -559,7 +559,7 @@ final class CV_Bokningsval {
 		return ! call_user_func( $dns, 'gmail.com.', 'MX' );
 	}
 
-	/** Felmeddelandet på formulärets språk (_wpcf7_locale): svenska, norska, danska, finska, annars engelska. */
+	/** Felmeddelandet på formulärets språk (_wpcf7_locale): svenska, norska, danska, finska, isländska, annars engelska. */
 	public static function message( $key ) {
 		$locale = isset( $_POST['_wpcf7_locale'] ) ? strtolower( (string) $_POST['_wpcf7_locale'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$lang   = 'en';
@@ -567,7 +567,7 @@ final class CV_Bokningsval {
 			$lang = 'sv';
 		} elseif ( preg_match( '/^(nb|nn|no)/', $locale ) ) {
 			$lang = 'no';
-		} elseif ( preg_match( '/^(da|fi)/', $locale, $l ) ) {
+		} elseif ( preg_match( '/^(da|fi|is)/', $locale, $l ) ) {
 			$lang = $l[1];
 		}
 		$texts  = array(
@@ -576,6 +576,7 @@ final class CV_Bokningsval {
 				'no' => 'Kontroller e-postadressen. Domenet etter @ kan ikke motta e-post.',
 				'da' => 'Kontrollér e-mailadressen. Domænet efter @ kan ikke modtage e-mails.',
 				'fi' => 'Tarkista sähköpostiosoite. @-merkin jälkeinen verkkotunnus ei voi vastaanottaa sähköpostia.',
+				'is' => 'Athugaðu netfangið. Lénið á eftir @ getur ekki tekið við tölvupósti.',
 				'en' => 'Please check the email address. The domain after @ cannot receive email.',
 			),
 			'postcode' => array(
@@ -583,6 +584,7 @@ final class CV_Bokningsval {
 				'no' => 'Kontroller postnummeret.',
 				'da' => 'Kontrollér postnummeret.',
 				'fi' => 'Tarkista postinumero.',
+				'is' => 'Athugaðu póstnúmerið.',
 				'en' => 'Please check the postal code.',
 			),
 		);

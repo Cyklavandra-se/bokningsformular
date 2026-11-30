@@ -114,12 +114,14 @@ unset( $GLOBALS['cf7_posts'][36488]['cf7s_style'] );
 ok( array() === CV_Bokningsval::compare_skin( 36488, 40002 ), 'originalet utan stil: ingen varning' );
 
 echo "\n--- Felmeddelanden ---\n";
-foreach ( array( 'sv_SE' => 'Kontrollera e-post', 'nb_NO' => 'Kontroller e-post', 'da_DK' => 'Kontrollér e-mail', 'fi' => 'Tarkista sähköposti', 'fi_FI' => 'Tarkista sähköposti', 'en_US' => 'Please check the email', 'de_DE' => 'Please check the email' ) as $loc => $start ) {
+foreach ( array( 'sv_SE' => 'Kontrollera e-post', 'nb_NO' => 'Kontroller e-post', 'da_DK' => 'Kontrollér e-mail', 'fi' => 'Tarkista sähköposti', 'fi_FI' => 'Tarkista sähköposti', 'is_IS' => 'Athugaðu netfangið', 'is' => 'Athugaðu netfangið', 'en_US' => 'Please check the email', 'de_DE' => 'Please check the email' ) as $loc => $start ) {
 	$_POST = array( '_wpcf7_locale' => $loc );
 	ok( 0 === strpos( CV_Bokningsval::message( 'email' ), $start ), "e-post, $loc" );
 }
 $_POST = array( '_wpcf7_locale' => 'da_DK' );
 ok( 'Kontrollér postnummeret.' === CV_Bokningsval::message( 'postcode' ), 'postnummer, da_DK' );
+$_POST = array( '_wpcf7_locale' => 'is_IS' );
+ok( 'Athugaðu póstnúmerið.' === CV_Bokningsval::message( 'postcode' ), 'postnummer, is_IS' );
 $_POST = array();
 
 echo $fel ? "\n$fel FEL\n" : "\nAlla OK\n";
