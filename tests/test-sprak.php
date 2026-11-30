@@ -124,5 +124,18 @@ $_POST = array( '_wpcf7_locale' => 'is_IS' );
 ok( 'Athugaðu póstnúmerið.' === CV_Bokningsval::message( 'postcode' ), 'postnummer, is_IS' );
 $_POST = array();
 
+echo "\n--- Texter som CF7 saknar (isländska) ---\n";
+if ( ! function_exists( 'get_locale' ) ) {
+	function get_locale() { return $GLOBALS['test_locale']; }
+}
+$blank = '&#8212;Please choose an option&#8212;';
+$GLOBALS['test_locale'] = 'is_IS';
+ok( '&#8212;Veljið valkost&#8212;' === CV_Bokningsval::cf7_missing_translations( $blank, $blank ), 'isländska: tom rad i listan' );
+ok( 'Annat' === CV_Bokningsval::cf7_missing_translations( 'Annat', 'Annat' ), 'isländska: andra texter orörda' );
+$GLOBALS['test_locale'] = 'da_DK';
+ok( '&#8212;Vælg venligst en mulighed&#8212;' === CV_Bokningsval::cf7_missing_translations( '&#8212;Vælg venligst en mulighed&#8212;', $blank ), 'danska: CF7:s översättning behålls' );
+$GLOBALS['test_locale'] = 'en_US';
+ok( $blank === CV_Bokningsval::cf7_missing_translations( $blank, $blank ), 'engelska: oförändrad' );
+
 echo $fel ? "\n$fel FEL\n" : "\nAlla OK\n";
 exit( $fel ? 1 : 0 );

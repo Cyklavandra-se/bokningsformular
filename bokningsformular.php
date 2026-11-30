@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.20.1
+ * Version: 1.20.2
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -235,6 +235,7 @@ final class CV_Bokningsval {
 		add_filter( 'wpcf7_form_elements', array( __CLASS__, 'add_form_css' ), 30 );
 		add_filter( 'wpcf7_mail_components', array( __CLASS__, 'filter_mail_components' ), 20 );
 		add_filter( 'wpcf7_mail_tag_replaced', array( __CLASS__, 'swedish_mail_value' ), 20, 4 );
+		add_filter( 'gettext_contact-form-7', array( __CLASS__, 'cf7_missing_translations' ), 10, 2 );
 		foreach ( array( 'email', 'email*', 'text', 'text*' ) as $type ) {
 			add_filter( 'wpcf7_validate_' . $type, array( __CLASS__, 'validate_field' ), 20, 2 );
 		}
@@ -557,6 +558,35 @@ final class CV_Bokningsval {
 			}
 		}
 		return ! call_user_func( $dns, 'gmail.com.', 'MX' );
+	}
+
+	/**
+	 * Texter som Contact Form 7 saknar översättning för. Isländska finns inte i CF7,
+	 * så den tomma raden i listorna visade "—Please choose an option—" (Pär, 2026-11-30).
+	 * Språket är formulärets (CF7 byter språk när formuläret visas), annars sajtens.
+	 */
+	const CF7_EXTRA_TRANSLATIONS = array(
+		'is' => array(
+			'&#8212;Please choose an option&#8212;' => '&#8212;Veljið valkost&#8212;',
+		),
+	);
+
+	public static function cf7_missing_translations( $translation, $text ) {
+		if ( $translation !== $text ) {
+			return $translation; // CF7 har redan en översättning.
+		}
+		$locale = '';
+		if ( class_exists( 'WPCF7_ContactForm' ) ) {
+			$form = WPCF7_ContactForm::get_current();
+			if ( $form && method_exists( $form, 'locale' ) ) {
+				$locale = (string) $form->locale();
+			}
+		}
+		if ( '' === $locale && function_exists( 'get_locale' ) ) {
+			$locale = (string) get_locale();
+		}
+		$lang = strtolower( substr( $locale, 0, 2 ) );
+		return isset( self::CF7_EXTRA_TRANSLATIONS[ $lang ][ $text ] ) ? self::CF7_EXTRA_TRANSLATIONS[ $lang ][ $text ] : $translation;
 	}
 
 	/** Felmeddelandet på formulärets språk (_wpcf7_locale): svenska, norska, danska, finska, isländska, annars engelska. */
