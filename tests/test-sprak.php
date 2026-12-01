@@ -147,5 +147,17 @@ $GLOBALS['filter_returns']['wpml_current_language'] = 'is';
 ok( '&#8212;Veljið valkost&#8212;' === CV_Bokningsval::cf7_missing_translations( '—Please choose an option—', $blank ), 'gettext: samma engelska text med tecknet — räknas som oöversatt' );
 unset( $GLOBALS['filter_returns']['wpml_current_language'] );
 
+echo "\n--- Skript medan bokningen skickas ---\n";
+if ( ! function_exists( 'wp_json_encode' ) ) {
+	function wp_json_encode( $d, $o = 0 ) { return json_encode( $d, $o ); }
+}
+$js = CV_Bokningsval::form_js();
+ok( false !== strpos( $js, 'wpcf7beforesubmit' ) && false !== strpos( $js, 'wpcf7submit' ), 'skriptet lyssnar på CF7:s händelser' );
+ok( false !== strpos( $js, 'Sender din booking' ) && false !== strpos( $js, 'Bókunin er send' ), 'texter på alla språk' );
+ok( false === strpbrk( $js, '<&' ), 'skriptet innehåller inte < eller &' );
+$html = CV_Bokningsval::add_form_css( '<input type="hidden" name="tripcode" value="X">' );
+ok( 1 === substr_count( $html, 'id="cvb-form-js"' ), 'skriptet läggs in före bokningsformuläret' );
+ok( false === strpos( CV_Bokningsval::add_form_css( '<input type="hidden" name="tripcode" value="Y">' ), 'cvb-form-js' ), 'bara en gång per sida' );
+
 echo $fel ? "\n$fel FEL\n" : "\nAlla OK\n";
 exit( $fel ? 1 : 0 );

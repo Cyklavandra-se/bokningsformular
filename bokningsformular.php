@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.20.3
+ * Version: 1.21.0
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -899,17 +899,102 @@ final class CV_Bokningsval {
 			. $f . ' strong { display: block; margin-top: 1.8em; margin-bottom: .2em; }'
 			. $f . ' p + strong { margin-top: .5em; }'
 			. $f . ' .faktura-hjalp { margin-top: 1.8em; }'
-			. $f . ' .faktura-hjalp + strong { margin-top: .8em; }';
+			. $f . ' .faktura-hjalp + strong { margin-top: .8em; }'
+			. $f . ' .wpcf7-submit:disabled { opacity: .6; cursor: wait; }'
+			. $f . ' .cvb-skickar { display: inline-block; margin-left: 1em; font-style: italic; }';
 	}
 
-	/** Lägger in CSS:en en gång per sida, före bokningsformuläret. */
+	/**
+	 * Medan bokningen skickas (Pär, 2026-12-01): knappen gråas ut, en text på
+	 * formulärets språk visas bredvid den och sidan scrollar till svarsrutan under
+	 * knappen. Vid fel scrollar sidan till första felaktiga fält. CF7 stoppar redan
+	 * ett andra inskick medan det första pågår, men kunden ser inte att något händer.
+	 * Händelserna (wpcf7beforesubmit, wpcf7submit …) skickas av CF7 till formuläret.
+	 * Bara formulär med fältet tripcode. Skriptet undviker < och & så att inga
+	 * innehållsfilter kan ändra det.
+	 */
+	public static function form_js() {
+		$texts = wp_json_encode(
+			array(
+				'sv' => 'Skickar din bokning …',
+				'no' => 'Sender bestillingen din …',
+				'da' => 'Sender din booking …',
+				'fi' => 'Varaustasi lähetetään …',
+				'is' => 'Bókunin er send …',
+				'en' => 'Sending your booking …',
+			),
+			JSON_UNESCAPED_UNICODE
+		);
+		return <<<JS
+(function () {
+	if (window.cvbBokning) { return; }
+	window.cvbBokning = true;
+	var T = {$texts};
+	function bokning(t) {
+		if (!t || !t.querySelector) { return null; }
+		var f = (t.tagName === 'FORM') ? t : t.querySelector('form.wpcf7-form');
+		if (!f) { return null; }
+		return f.querySelector('input[name="tripcode"]') ? f : null;
+	}
+	function sprak(f) {
+		var i = f.querySelector('input[name="_wpcf7_locale"]');
+		var l = (i ? i.value : 'sv').slice(0, 2).toLowerCase();
+		if (l === 'nb' || l === 'nn') { l = 'no'; }
+		return T[l] ? l : 'en';
+	}
+	function visa(el) {
+		if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+	}
+	function knapp(f) { return f.querySelector('.wpcf7-submit'); }
+	function rad(f) {
+		var n = f.querySelector('.cvb-skickar');
+		var b = knapp(f);
+		if (!n) {
+			n = document.createElement('span');
+			n.className = 'cvb-skickar';
+			n.setAttribute('role', 'status');
+			if (b) { b.insertAdjacentElement('afterend', n); }
+		}
+		return n;
+	}
+	function klar(f) {
+		var b = knapp(f);
+		if (b) { b.disabled = false; }
+		var n = f.querySelector('.cvb-skickar');
+		if (n) { n.textContent = ''; }
+		clearTimeout(f.cvbTimer);
+	}
+	document.addEventListener('wpcf7beforesubmit', function (e) {
+		var f = bokning(e.target);
+		if (!f) { return; }
+		var b = knapp(f);
+		if (b) { b.disabled = true; }
+		rad(f).textContent = T[sprak(f)];
+		visa(f.querySelector('.wpcf7-response-output') || b);
+		f.cvbTimer = setTimeout(function () { klar(f); }, 60000);
+	});
+	document.addEventListener('wpcf7submit', function (e) {
+		var f = bokning(e.target);
+		if (!f) { return; }
+		klar(f);
+		setTimeout(function () {
+			var fel = f.querySelector('.wpcf7-not-valid');
+			visa(fel || f.querySelector('.wpcf7-response-output'));
+		}, 100);
+	});
+})();
+JS;
+	}
+
+	/** Lägger in CSS:en och skriptet en gång per sida, före bokningsformuläret. */
 	public static function add_form_css( $html ) {
 		static $done = false;
 		if ( $done || false === strpos( $html, 'name="tripcode"' ) ) {
 			return $html;
 		}
 		$done = true;
-		return '<style id="cvb-form-css">' . self::form_css() . '</style>' . $html;
+		return '<style id="cvb-form-css">' . self::form_css() . '</style>'
+			. '<script id="cvb-form-js">' . self::form_js() . '</script>' . $html;
 	}
 
 	public static function filter_form_html( $html ) {

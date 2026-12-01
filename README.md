@@ -79,6 +79,10 @@ Längst ner går det att läsa in och ladda ner CSV. Flikarna BIKE och HIKE i *B
 | Stöld-/assistansförsäkring | Frågan visas bara när rutan är ikryssad |
 | Boendekategorier (minst två) | Frågan *Boendekategori* med resans kategorier, på både cykel- och vandringsresor |
 
+### När kunden klickar på BOKA RESA
+
+Knappen gråas ut och texten "Skickar din bokning …" visas bredvid den (på formulärets språk), och sidan scrollar ner till rutan där svaret kommer. Är något fält fel scrollar sidan i stället upp till fältet, och knappen går att klicka på igen. Formuläret behöver inte ändras.
+
 ### Kontroller när kunden bokar
 
 När kunden klickar på BOKA RESA kontrollerar tillägget, utöver Contact Form 7:s vanliga kontroller, att e-postadressens domän kan ta emot e-post och att postnumret innehåller siffror. Det gäller även fakturaadresserna. Är något fel skickas ingenting, och kunden ser ett felmeddelande vid fältet (på formulärets språk) och kan rätta det. Det stoppar påhittade bokningar som spamskydden släpper igenom eftersom en människa fyllt i dem.
