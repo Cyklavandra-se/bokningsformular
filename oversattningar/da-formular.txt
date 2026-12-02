@@ -51,7 +51,7 @@
 <p>&nbsp;</p>
 
 <strong>Rejsende 1 (hovedrejsende)</strong>
-<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-1 min:100 max:220] </label><label> Cykel [select* cykel-1 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel"] </label><label> Hjelm [select* hjalm-1 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-1 min:100 max:220] </label><label> Cykel [select* cykel-1 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel" "Børnecykel"] </label><label> Hjelm [select* hjalm-1 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
 
 [group resenar-2]
 <p class="faktura-hjalp">Rejser I i flere grupper, som hver ønsker sin egen faktura? Skriv de rejsende ind gruppe for gruppe, og vælg "Separat faktura" for den første i hver gruppe, der skal have sin egen faktura. De efterfølgende rejsende kommer på samme faktura.</p>
@@ -66,7 +66,7 @@
 <label class="fa-epost"> E-mailadresse til fakturaen [email epost-2 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-2 min:100 max:220] </label><label> Cykel [select* cykel-2 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel"] </label><label> Hjelm [select* hjalm-2 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-2 min:100 max:220] </label><label> Cykel [select* cykel-2 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel" "Børnecykel"] </label><label> Hjelm [select* hjalm-2 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
 [/group]
 
 [group resenar-3]
@@ -81,7 +81,7 @@
 <label class="fa-epost"> E-mailadresse til fakturaen [email epost-3 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-3 min:100 max:220] </label><label> Cykel [select* cykel-3 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel"] </label><label> Hjelm [select* hjalm-3 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-3 min:100 max:220] </label><label> Cykel [select* cykel-3 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel" "Børnecykel"] </label><label> Hjelm [select* hjalm-3 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
 [/group]
 
 [group resenar-4]
@@ -96,7 +96,7 @@
 <label class="fa-epost"> E-mailadresse til fakturaen [email epost-4 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-4 min:100 max:220] </label><label> Cykel [select* cykel-4 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel"] </label><label> Hjelm [select* hjalm-4 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-4 min:100 max:220] </label><label> Cykel [select* cykel-4 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel" "Børnecykel"] </label><label> Hjelm [select* hjalm-4 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
 [/group]
 
 [group resenar-5]
@@ -111,7 +111,7 @@
 <label class="fa-epost"> E-mailadresse til fakturaen [email epost-5 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-5 min:100 max:220] </label><label> Cykel [select* cykel-5 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel"] </label><label> Hjelm [select* hjalm-5 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-5 min:100 max:220] </label><label> Cykel [select* cykel-5 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel" "Børnecykel"] </label><label> Hjelm [select* hjalm-5 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
 [/group]
 
 [group resenar-6]
@@ -126,7 +126,7 @@
 <label class="fa-epost"> E-mailadresse til fakturaen [email epost-6 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-6 min:100 max:220] </label><label> Cykel [select* cykel-6 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel"] </label><label> Hjelm [select* hjalm-6 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-6 min:100 max:220] </label><label> Cykel [select* cykel-6 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel" "Børnecykel"] </label><label> Hjelm [select* hjalm-6 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
 [/group]
 
 [group resenar-7]
@@ -141,7 +141,7 @@
 <label class="fa-epost"> E-mailadresse til fakturaen [email epost-7 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-7 min:100 max:220] </label><label> Cykel [select* cykel-7 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel"] </label><label> Hjelm [select* hjalm-7 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-7 min:100 max:220] </label><label> Cykel [select* cykel-7 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel" "Børnecykel"] </label><label> Hjelm [select* hjalm-7 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
 [/group]
 
 [group resenar-8]
@@ -156,7 +156,7 @@
 <label class="fa-epost"> E-mailadresse til fakturaen [email epost-8 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-8 min:100 max:220] </label><label> Cykel [select* cykel-8 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel"] </label><label> Hjelm [select* hjalm-8 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Højde (cm) [number* langd-8 min:100 max:220] </label><label> Cykel [select* cykel-8 include_blank "Almindelig cykel" "Elcykel" "Sportscykel" "Tager egen med" "Gravelcykel" "Børnecykel"] </label><label> Hjelm [select* hjalm-8 include_blank "Lej hjelm" "Tager egen med" "Hjelm (gratis)"] </label></div>
 <em>Er I flere end 8? Angiv navne på de øvrige rejsende under Øvrige oplysninger, og for cykelrejser også højde, cykel og hjelm.</em>
 [/group]
 

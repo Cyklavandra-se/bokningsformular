@@ -111,7 +111,7 @@ Formulärtexten finns i `formularmall-sv.txt`. På sidan Bokningsformulär öppn
 
 Tillägget styr listorna efter **position**, inte text. Därför går formuläret att översätta. Det som måste vara likadant på alla språk:
 
-- `cykel-1` … `cykel-8`, i denna ordning: Vanlig cykel, Elcykel, Sportig cykel, Tar med egen, Gravelcykel
+- `cykel-1` … `cykel-8`, i denna ordning: Vanlig cykel, Elcykel, Sportig cykel, Tar med egen, Gravelcykel, Barncykel
 - `hjalm-1` … `hjalm-8`, i denna ordning: Hyr hjälm, Tar med egen, Hjälm (gratis)
 - `rumskategori`, i denna ordning: Standard, Superior, Havsutsikt, Kategori A, Kategori B, Charm, Premium, Nivå A, Nivå B, i rutan `cvb-rum`. En ny kategori måste läggas till både i tillägget och sist i formuläret (och i översättningarna).
 - Klasserna `cvb-cykel` (raden med längd, cykel och hjälm), `cvb-stold` och `cvb-assistans` (försäkringarna) och `cvb-rum` (boendekategorin)

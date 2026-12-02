@@ -51,7 +51,7 @@
 <p>&nbsp;</p>
 
 <strong>Traveller 1 (lead traveller)</strong>
-<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-1 min:100 max:220] </label><label> Bike [select* cykel-1 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike"] </label><label> Helmet [select* hjalm-1 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-1 min:100 max:220] </label><label> Bike [select* cykel-1 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike" "Children's bike"] </label><label> Helmet [select* hjalm-1 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
 
 [group resenar-2]
 <p class="faktura-hjalp">Are you travelling as several groups that each want their own invoice? Enter the travellers group by group, and choose “Separate invoice” for the first person in each group who should receive an invoice. The travellers entered after them go on the same invoice.</p>
@@ -66,7 +66,7 @@
 <label class="fa-epost"> Email address for the invoice [email epost-2 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-2 min:100 max:220] </label><label> Bike [select* cykel-2 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike"] </label><label> Helmet [select* hjalm-2 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-2 min:100 max:220] </label><label> Bike [select* cykel-2 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike" "Children's bike"] </label><label> Helmet [select* hjalm-2 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
 [/group]
 
 [group resenar-3]
@@ -81,7 +81,7 @@
 <label class="fa-epost"> Email address for the invoice [email epost-3 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-3 min:100 max:220] </label><label> Bike [select* cykel-3 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike"] </label><label> Helmet [select* hjalm-3 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-3 min:100 max:220] </label><label> Bike [select* cykel-3 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike" "Children's bike"] </label><label> Helmet [select* hjalm-3 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
 [/group]
 
 [group resenar-4]
@@ -96,7 +96,7 @@
 <label class="fa-epost"> Email address for the invoice [email epost-4 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-4 min:100 max:220] </label><label> Bike [select* cykel-4 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike"] </label><label> Helmet [select* hjalm-4 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-4 min:100 max:220] </label><label> Bike [select* cykel-4 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike" "Children's bike"] </label><label> Helmet [select* hjalm-4 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
 [/group]
 
 [group resenar-5]
@@ -111,7 +111,7 @@
 <label class="fa-epost"> Email address for the invoice [email epost-5 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-5 min:100 max:220] </label><label> Bike [select* cykel-5 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike"] </label><label> Helmet [select* hjalm-5 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-5 min:100 max:220] </label><label> Bike [select* cykel-5 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike" "Children's bike"] </label><label> Helmet [select* hjalm-5 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
 [/group]
 
 [group resenar-6]
@@ -126,7 +126,7 @@
 <label class="fa-epost"> Email address for the invoice [email epost-6 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-6 min:100 max:220] </label><label> Bike [select* cykel-6 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike"] </label><label> Helmet [select* hjalm-6 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-6 min:100 max:220] </label><label> Bike [select* cykel-6 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike" "Children's bike"] </label><label> Helmet [select* hjalm-6 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
 [/group]
 
 [group resenar-7]
@@ -141,7 +141,7 @@
 <label class="fa-epost"> Email address for the invoice [email epost-7 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-7 min:100 max:220] </label><label> Bike [select* cykel-7 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike"] </label><label> Helmet [select* hjalm-7 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-7 min:100 max:220] </label><label> Bike [select* cykel-7 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike" "Children's bike"] </label><label> Helmet [select* hjalm-7 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
 [/group]
 
 [group resenar-8]
@@ -156,7 +156,7 @@
 <label class="fa-epost"> Email address for the invoice [email epost-8 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-8 min:100 max:220] </label><label> Bike [select* cykel-8 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike"] </label><label> Helmet [select* hjalm-8 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Height (cm) [number* langd-8 min:100 max:220] </label><label> Bike [select* cykel-8 include_blank "Standard bike" "E-bike" "Sports bike" "Bringing my own" "Gravel bike" "Children's bike"] </label><label> Helmet [select* hjalm-8 include_blank "Rent a helmet" "Bringing my own" "Helmet (free)"] </label></div>
 <em>More than 8 of you? Enter the names of the other travellers under Other information, and for cycling tours also height, bike and helmet.</em>
 [/group]
 

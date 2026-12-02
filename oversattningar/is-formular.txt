@@ -51,7 +51,7 @@
 <p>&nbsp;</p>
 
 <strong>Ferðalangur 1 (aðalferðalangur)</strong>
-<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-1 min:100 max:220] </label><label> Hjól [select* cykel-1 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól"] </label><label> Hjálmur [select* hjalm-1 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-1 min:100 max:220] </label><label> Hjól [select* cykel-1 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól" "Barnahjól"] </label><label> Hjálmur [select* hjalm-1 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
 
 [group resenar-2]
 <p class="faktura-hjalp">Ferðist þið í nokkrum hópum sem hver vill fá sinn eigin reikning? Skráið ferðalangana hóp fyrir hóp og veljið „Sérstakur reikningur“ fyrir þann fyrsta í hverjum hópi sem á að fá reikning. Ferðalangarnir sem skráðir eru á eftir honum fara á sama reikning.</p>
@@ -66,7 +66,7 @@
 <label class="fa-epost"> Netfang fyrir reikninginn [email epost-2 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-2 min:100 max:220] </label><label> Hjól [select* cykel-2 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól"] </label><label> Hjálmur [select* hjalm-2 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-2 min:100 max:220] </label><label> Hjól [select* cykel-2 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól" "Barnahjól"] </label><label> Hjálmur [select* hjalm-2 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
 [/group]
 
 [group resenar-3]
@@ -81,7 +81,7 @@
 <label class="fa-epost"> Netfang fyrir reikninginn [email epost-3 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-3 min:100 max:220] </label><label> Hjól [select* cykel-3 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól"] </label><label> Hjálmur [select* hjalm-3 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-3 min:100 max:220] </label><label> Hjól [select* cykel-3 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól" "Barnahjól"] </label><label> Hjálmur [select* hjalm-3 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
 [/group]
 
 [group resenar-4]
@@ -96,7 +96,7 @@
 <label class="fa-epost"> Netfang fyrir reikninginn [email epost-4 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-4 min:100 max:220] </label><label> Hjól [select* cykel-4 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól"] </label><label> Hjálmur [select* hjalm-4 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-4 min:100 max:220] </label><label> Hjól [select* cykel-4 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól" "Barnahjól"] </label><label> Hjálmur [select* hjalm-4 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
 [/group]
 
 [group resenar-5]
@@ -111,7 +111,7 @@
 <label class="fa-epost"> Netfang fyrir reikninginn [email epost-5 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-5 min:100 max:220] </label><label> Hjól [select* cykel-5 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól"] </label><label> Hjálmur [select* hjalm-5 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-5 min:100 max:220] </label><label> Hjól [select* cykel-5 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól" "Barnahjól"] </label><label> Hjálmur [select* hjalm-5 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
 [/group]
 
 [group resenar-6]
@@ -126,7 +126,7 @@
 <label class="fa-epost"> Netfang fyrir reikninginn [email epost-6 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-6 min:100 max:220] </label><label> Hjól [select* cykel-6 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól"] </label><label> Hjálmur [select* hjalm-6 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-6 min:100 max:220] </label><label> Hjól [select* cykel-6 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól" "Barnahjól"] </label><label> Hjálmur [select* hjalm-6 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
 [/group]
 
 [group resenar-7]
@@ -141,7 +141,7 @@
 <label class="fa-epost"> Netfang fyrir reikninginn [email epost-7 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-7 min:100 max:220] </label><label> Hjól [select* cykel-7 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól"] </label><label> Hjálmur [select* hjalm-7 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-7 min:100 max:220] </label><label> Hjól [select* cykel-7 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól" "Barnahjól"] </label><label> Hjálmur [select* hjalm-7 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
 [/group]
 
 [group resenar-8]
@@ -156,7 +156,7 @@
 <label class="fa-epost"> Netfang fyrir reikninginn [email epost-8 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-8 min:100 max:220] </label><label> Hjól [select* cykel-8 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól"] </label><label> Hjálmur [select* hjalm-8 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Hæð (cm) [number* langd-8 min:100 max:220] </label><label> Hjól [select* cykel-8 include_blank "Venjulegt hjól" "Rafhjól" "Sporthjól" "Kem með eigin" "Malarhjól" "Barnahjól"] </label><label> Hjálmur [select* hjalm-8 include_blank "Leigja hjálm" "Kem með eigin" "Hjálmur (ókeypis)"] </label></div>
 <em>Eruð þið fleiri en 8? Skráið nöfn hinna ferðalanganna undir Aðrar upplýsingar og, fyrir hjólaferðir, einnig hæð, hjól og hjálm.</em>
 [/group]
 

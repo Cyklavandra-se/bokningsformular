@@ -51,7 +51,7 @@
 <p>&nbsp;</p>
 
 <strong>Matkustaja 1 (päämatkustaja)</strong>
-<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-1 min:100 max:220] </label><label> Pyörä [select* cykel-1 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä"] </label><label> Kypärä [select* hjalm-1 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-1 min:100 max:220] </label><label> Pyörä [select* cykel-1 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä" "Lastenpyörä"] </label><label> Kypärä [select* hjalm-1 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
 
 [group resenar-2]
 <p class="faktura-hjalp">Matkustatteko useana ryhmänä, joista kukin haluaa oman laskun? Kirjoittakaa matkustajat ryhmä kerrallaan ja valitkaa ”Erillinen lasku” kunkin ryhmän ensimmäiselle, jolle lasku osoitetaan. Hänen jälkeensä kirjoitetut matkustajat tulevat samalle laskulle.</p>
@@ -66,7 +66,7 @@
 <label class="fa-epost"> Laskun sähköpostiosoite [email epost-2 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-2 min:100 max:220] </label><label> Pyörä [select* cykel-2 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä"] </label><label> Kypärä [select* hjalm-2 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-2 min:100 max:220] </label><label> Pyörä [select* cykel-2 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä" "Lastenpyörä"] </label><label> Kypärä [select* hjalm-2 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
 [/group]
 
 [group resenar-3]
@@ -81,7 +81,7 @@
 <label class="fa-epost"> Laskun sähköpostiosoite [email epost-3 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-3 min:100 max:220] </label><label> Pyörä [select* cykel-3 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä"] </label><label> Kypärä [select* hjalm-3 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-3 min:100 max:220] </label><label> Pyörä [select* cykel-3 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä" "Lastenpyörä"] </label><label> Kypärä [select* hjalm-3 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
 [/group]
 
 [group resenar-4]
@@ -96,7 +96,7 @@
 <label class="fa-epost"> Laskun sähköpostiosoite [email epost-4 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-4 min:100 max:220] </label><label> Pyörä [select* cykel-4 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä"] </label><label> Kypärä [select* hjalm-4 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-4 min:100 max:220] </label><label> Pyörä [select* cykel-4 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä" "Lastenpyörä"] </label><label> Kypärä [select* hjalm-4 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
 [/group]
 
 [group resenar-5]
@@ -111,7 +111,7 @@
 <label class="fa-epost"> Laskun sähköpostiosoite [email epost-5 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-5 min:100 max:220] </label><label> Pyörä [select* cykel-5 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä"] </label><label> Kypärä [select* hjalm-5 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-5 min:100 max:220] </label><label> Pyörä [select* cykel-5 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä" "Lastenpyörä"] </label><label> Kypärä [select* hjalm-5 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
 [/group]
 
 [group resenar-6]
@@ -126,7 +126,7 @@
 <label class="fa-epost"> Laskun sähköpostiosoite [email epost-6 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-6 min:100 max:220] </label><label> Pyörä [select* cykel-6 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä"] </label><label> Kypärä [select* hjalm-6 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-6 min:100 max:220] </label><label> Pyörä [select* cykel-6 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä" "Lastenpyörä"] </label><label> Kypärä [select* hjalm-6 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
 [/group]
 
 [group resenar-7]
@@ -141,7 +141,7 @@
 <label class="fa-epost"> Laskun sähköpostiosoite [email epost-7 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-7 min:100 max:220] </label><label> Pyörä [select* cykel-7 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä"] </label><label> Kypärä [select* hjalm-7 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-7 min:100 max:220] </label><label> Pyörä [select* cykel-7 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä" "Lastenpyörä"] </label><label> Kypärä [select* hjalm-7 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
 [/group]
 
 [group resenar-8]
@@ -156,7 +156,7 @@
 <label class="fa-epost"> Laskun sähköpostiosoite [email epost-8 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-8 min:100 max:220] </label><label> Pyörä [select* cykel-8 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä"] </label><label> Kypärä [select* hjalm-8 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Pituus (cm) [number* langd-8 min:100 max:220] </label><label> Pyörä [select* cykel-8 include_blank "Tavallinen pyörä" "Sähköpyörä" "Urheilupyörä" "Oma pyörä" "Gravel-pyörä" "Lastenpyörä"] </label><label> Kypärä [select* hjalm-8 include_blank "Vuokrakypärä" "Oma kypärä" "Kypärä (ilmainen)"] </label></div>
 <em>Oletteko enemmän kuin 8? Kirjoittakaa muiden matkustajien nimet kohtaan Muuta tietoa, ja pyörämatkoilla myös pituus, pyörä ja kypärä.</em>
 [/group]
 

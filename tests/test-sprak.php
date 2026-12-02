@@ -147,6 +147,28 @@ $GLOBALS['filter_returns']['wpml_current_language'] = 'is';
 ok( '&#8212;Veljið valkost&#8212;' === CV_Bokningsval::cf7_missing_translations( '—Please choose an option—', $blank ), 'gettext: samma engelska text med tecknet — räknas som oöversatt' );
 unset( $GLOBALS['filter_returns']['wpml_current_language'] );
 
+echo "\n--- Barncykel (plats 6, 2026-12-02) ---\n";
+$sv_opts = CV_Bokningsval::tag_options( $sv, 'cykel-1' );
+ok( 'Barncykel' === end( $sv_opts ) && 6 === count( $sv_opts ), 'mallen har Barncykel sist' );
+$GLOBALS['opts']['cvb_settings']['BARN-1'] = CV_Bokningsval::sanitize_row( array( 'typ' => 'cykel', 'vanlig' => 1, 'el' => 1, 'barn' => 1, 'egen' => 1 ) );
+WPCF7_ContactForm::$attr = 'BARN-1';
+$_POST = array();
+$t = mk( 'select*', 'cykel-1', $sv_opts );
+ok( array( 'Vanlig cykel', 'Elcykel', 'Barncykel', 'Tar med egen' ) === CV_Bokningsval::filter_form_tag( $t )->values, 'Barncykel visas före Tar med egen' );
+$t = mk( 'select*', 'cykel-1', array( 'Vanlig cykel', 'Elcykel', 'Sportig cykel', 'Tar med egen', 'Gravelcykel' ) );
+ok( array( 'Vanlig cykel', 'Elcykel', 'Tar med egen' ) === CV_Bokningsval::filter_form_tag( $t )->values, 'formulär utan Barncykel fungerar som förut' );
+$GLOBALS['opts']['cvb_settings']['UTAN-BARN'] = CV_Bokningsval::sanitize_row( array( 'typ' => 'cykel', 'vanlig' => 1 ) );
+WPCF7_ContactForm::$attr = 'UTAN-BARN';
+ok( ! in_array( 'Barncykel', CV_Bokningsval::filter_form_tag( mk( 'select*', 'cykel-1', $sv_opts ) )->values, true ), 'Barncykel visas inte när rutan inte är ikryssad' );
+WPCF7_ContactForm::$attr = '';
+ok( 0 === CV_Bokningsval::defaults( 'X' )['barn'], 'standard: ingen barncykel' );
+$fi_barn = file_get_contents( __DIR__ . '/../oversattningar/fi-formular.txt' );
+$GLOBALS['cf7_posts'][40002]['_form'] = $fi_barn;
+$GLOBALS['filter_returns'] = array( 'wpml_default_language' => 'sv', 'wpml_object_id' => 36488 );
+$GLOBALS['cf7_posts'][36488]['_form'] = $sv;
+ok( 'Barncykel' === $val( 40002, 'cykel-2', 'Lastenpyörä' ), 'mailet till oss: Lastenpyörä blir Barncykel' );
+$GLOBALS['filter_returns'] = array();
+
 echo "\n--- Skript medan bokningen skickas ---\n";
 if ( ! function_exists( 'wp_json_encode' ) ) {
 	function wp_json_encode( $d, $o = 0 ) { return json_encode( $d, $o ); }
