@@ -83,6 +83,8 @@ Längst ner går det att läsa in och ladda ner CSV. Flikarna BIKE och HIKE i *B
 
 Knappen gråas ut och texten "Skickar din bokning …" visas bredvid den (på formulärets språk), och sidan scrollar ner till rutan där svaret kommer. Är något fält fel scrollar sidan i stället upp till fältet, och knappen går att klicka på igen. Formuläret behöver inte ändras.
 
+Kommer inget svar från sajten (efter 60 sekunder, eller direkt om servern svarar med ett fel) visas i en röd ruta: "Vi fick inget svar och vet inte om bokningen kom fram. Kontakta oss på info@cyklavandra.se, så kontrollerar vi det, innan du försöker igen." Tidigare snurrade formuläret bara vidare. Får ni ett sådant mejl: titta i Flamingo om bokningen kom in.
+
 ### Kontroller när kunden bokar
 
 När kunden klickar på BOKA RESA kontrollerar tillägget, utöver Contact Form 7:s vanliga kontroller, att e-postadressens domän kan ta emot e-post och att postnumret innehåller siffror. Det gäller även fakturaadresserna. Är något fel skickas ingenting, och kunden ser ett felmeddelande vid fältet (på formulärets språk) och kan rätta det. Det stoppar påhittade bokningar som spamskydden släpper igenom eftersom en människa fyllt i dem.

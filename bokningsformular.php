@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.22.0
+ * Version: 1.23.0
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -904,8 +904,13 @@ final class CV_Bokningsval {
 			. $f . ' .faktura-hjalp { margin-top: 1.8em; }'
 			. $f . ' .faktura-hjalp + strong { margin-top: .8em; }'
 			. $f . ' .wpcf7-submit:disabled { opacity: .6; cursor: wait; }'
-			. $f . ' .cvb-skickar { display: inline-block; margin-left: 1em; font-style: italic; }';
+			. $f . ' .cvb-skickar { display: inline-block; margin-left: 1em; font-style: italic; }'
+			. $f . ' .cvb-skickar.cvb-fel { display: block; margin: 1em 0 0; padding: .8em 1em; font-style: normal; color: #8a1f11; background: #fdecea; border-left: 4px solid #c0392b; }';
 	}
+
+	/** Sekunder utan svar innan kunden får texten om uteblivet svar, och adressen i den. */
+	const SUBMIT_TIMEOUT = 60;
+	const CONTACT_EMAIL  = 'info@cyklavandra.se';
 
 	/**
 	 * Medan bokningen skickas (Pär, 2026-12-01): knappen gråas ut, en text på
@@ -915,6 +920,13 @@ final class CV_Bokningsval {
 	 * Händelserna (wpcf7beforesubmit, wpcf7submit …) skickas av CF7 till formuläret.
 	 * Bara formulär med fältet tripcode. Skriptet undviker < och & så att inga
 	 * innehållsfilter kan ändra det.
+	 *
+	 * Uteblivet svar (Pär, 2026-12-03): CF7 snurrar vidare utan meddelande när
+	 * servern inte svarar eller svarar med något annat än JSON (brandvägg, PHP-fel,
+	 * tidsgräns). Skriptet bevakar CF7:s anrop till feedback och visar då, eller
+	 * efter SUBMIT_TIMEOUT sekunder utan wpcf7submit, en text om att kontakta oss
+	 * innan kunden försöker igen. Knappen förblir utgråad (CF7 släpper ändå inte
+	 * ett nytt inskick). Kommer svaret senare tas texten bort av wpcf7submit.
 	 */
 	public static function form_js() {
 		$texts = wp_json_encode(
@@ -928,11 +940,25 @@ final class CV_Bokningsval {
 			),
 			JSON_UNESCAPED_UNICODE
 		);
+		$errors = wp_json_encode(
+			array(
+				'sv' => 'Vi fick inget svar och vet inte om bokningen kom fram. Kontakta oss på ' . self::CONTACT_EMAIL . ', så kontrollerar vi det, innan du försöker igen.',
+				'no' => 'Vi fikk ikke noe svar og vet ikke om bestillingen kom fram. Kontakt oss på ' . self::CONTACT_EMAIL . ', så sjekker vi det, før du prøver igjen.',
+				'da' => 'Vi fik intet svar og ved ikke, om bookingen kom frem. Kontakt os på ' . self::CONTACT_EMAIL . ', så undersøger vi det, før du prøver igen.',
+				'fi' => 'Emme saaneet vastausta emmekä tiedä, menikö varaus perille. Ota yhteyttä osoitteeseen ' . self::CONTACT_EMAIL . ', niin tarkistamme asian, ennen kuin yrität uudelleen.',
+				'is' => 'Við fengum ekkert svar og vitum ekki hvort bókunin barst. Hafðu samband við okkur á ' . self::CONTACT_EMAIL . ' og við athugum málið áður en þú reynir aftur.',
+				'en' => 'We received no response and do not know whether your booking arrived. Please contact us at ' . self::CONTACT_EMAIL . ' so we can check before you try again.',
+			),
+			JSON_UNESCAPED_UNICODE
+		);
+		$timeout = (int) self::SUBMIT_TIMEOUT * 1000;
 		return <<<JS
 (function () {
 	if (window.cvbBokning) { return; }
 	window.cvbBokning = true;
 	var T = {$texts};
+	var E = {$errors};
+	var aktiv = null;
 	function bokning(t) {
 		if (!t || !t.querySelector) { return null; }
 		var f = (t.tagName === 'FORM') ? t : t.querySelector('form.wpcf7-form');
@@ -961,20 +987,54 @@ final class CV_Bokningsval {
 		return n;
 	}
 	function klar(f) {
+		f.cvbVantar = false;
+		if (aktiv === f) { aktiv = null; }
 		var b = knapp(f);
 		if (b) { b.disabled = false; }
 		var n = f.querySelector('.cvb-skickar');
-		if (n) { n.textContent = ''; }
+		if (n) { n.textContent = ''; n.classList.remove('cvb-fel'); }
 		clearTimeout(f.cvbTimer);
+	}
+	// Inget (läsbart) svar från servern: CF7 snurrar då vidare utan meddelande.
+	function utebliven(f) {
+		if (!f || !f.cvbVantar) { return; }
+		f.cvbVantar = false;
+		clearTimeout(f.cvbTimer);
+		var n = rad(f);
+		n.textContent = E[sprak(f)];
+		n.classList.add('cvb-fel');
+		n.setAttribute('role', 'alert');
+		visa(n);
+	}
+	if (window.fetch) {
+		var orgFetch = window.fetch;
+		window.fetch = function (resurs) {
+			var p = orgFetch.apply(this, arguments);
+			var url = (typeof resurs === 'string') ? resurs : String((resurs ? resurs.url : '') || '');
+			var f = aktiv;
+			if (!f || !/contact-form-7\/v1\/contact-forms\/\d+\/feedback(\?|$)/.test(url)) { return p; }
+			p.then(function (r) {
+				var typ = r.headers.get('content-type') || '';
+				if (!r.ok || typ.indexOf('json') === -1) { utebliven(f); return; }
+				r.clone().json().catch(function () { utebliven(f); });
+			}, function () { utebliven(f); });
+			return p;
+		};
 	}
 	document.addEventListener('wpcf7beforesubmit', function (e) {
 		var f = bokning(e.target);
 		if (!f) { return; }
 		var b = knapp(f);
 		if (b) { b.disabled = true; }
-		rad(f).textContent = T[sprak(f)];
+		var n = rad(f);
+		n.classList.remove('cvb-fel');
+		n.setAttribute('role', 'status');
+		n.textContent = T[sprak(f)];
 		visa(f.querySelector('.wpcf7-response-output') || b);
-		f.cvbTimer = setTimeout(function () { klar(f); }, 60000);
+		f.cvbVantar = true;
+		aktiv = f;
+		clearTimeout(f.cvbTimer);
+		f.cvbTimer = setTimeout(function () { utebliven(f); }, {$timeout});
 	});
 	document.addEventListener('wpcf7submit', function (e) {
 		var f = bokning(e.target);
