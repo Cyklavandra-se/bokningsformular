@@ -1066,6 +1066,10 @@ JS;
 		}
 		$s = self::current_settings();
 		if ( 'vandring' === $s['typ'] ) {
+			// Rubriken "Resenär 1 (huvudresenär)" har bara cykelraden under sig (namnet står
+			// överst), så den tas bort tillsammans med raden. Resenär 2–8 har namnfältet
+			// mellan rubriken och cykelraden och påverkas inte (Pär, 2026-12-17).
+			$html = preg_replace( '#<strong>[^<]*</strong>(?:\s|<br\s*/?>)*(?=<div class="[^"]*\bcvb-cykel\b)#', '', $html );
 			$html = preg_replace( '#<div class="[^"]*\bcvb-cykel\b[^"]*">.*?</div>#s', '', $html );
 		}
 		if ( 'vandring' !== $s['typ'] && 'nej' === $s['hjalm'] ) {

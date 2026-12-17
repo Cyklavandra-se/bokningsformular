@@ -169,6 +169,21 @@ $GLOBALS['cf7_posts'][36488]['_form'] = $sv;
 ok( 'Barncykel' === $val( 40002, 'cykel-2', 'Lastenpyörä' ), 'mailet till oss: Lastenpyörä blir Barncykel' );
 $GLOBALS['filter_returns'] = array();
 
+echo "\n--- Vandring: rubriken Resenär 1 (2026-12-17) ---\n";
+$fx = file_get_contents( __DIR__ . '/fixtures-form-sv.html' );
+$GLOBALS['opts']['cvb_settings']['VANDRA-1'] = CV_Bokningsval::sanitize_row( array( 'typ' => 'vandring' ) );
+$GLOBALS['opts']['cvb_settings']['CYKLA-1']  = CV_Bokningsval::sanitize_row( array( 'typ' => 'cykel', 'vanlig' => 1, 'hjalm' => 'hyra' ) );
+$_POST = array();
+WPCF7_ContactForm::$attr = 'VANDRA-1';
+$h = CV_Bokningsval::filter_form_html( $fx );
+ok( false === strpos( $h, 'Resenär 1 (huvudresenär)</strong>' ), 'vandring: rubriken Resenär 1 borttagen' );
+ok( false !== strpos( $h, '<strong>Resenär 2</strong>' ) && false !== strpos( $h, '<strong>Resenär 8</strong>' ), 'vandring: Resenär 2–8 finns kvar' );
+ok( false === strpos( $h, 'cvb-cykel' ), 'vandring: cykelraderna borttagna' );
+WPCF7_ContactForm::$attr = 'CYKLA-1';
+$h = CV_Bokningsval::filter_form_html( $fx );
+ok( false !== strpos( $h, 'Resenär 1 (huvudresenär)</strong>' ) && false !== strpos( $h, 'cvb-cykel' ), 'cykelresa: rubriken och cykelraden finns kvar' );
+WPCF7_ContactForm::$attr = '';
+
 echo "\n--- Skript medan bokningen skickas ---\n";
 if ( ! function_exists( 'wp_json_encode' ) ) {
 	function wp_json_encode( $d, $o = 0 ) { return json_encode( $d, $o ); }
