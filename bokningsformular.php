@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.23.2
+ * Version: 1.23.3
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -905,6 +905,7 @@ final class CV_Bokningsval {
 			. $f . ' .faktura-hjalp + strong { margin-top: .8em; }'
 			. $f . ' .wpcf7-submit:disabled { opacity: .6; cursor: wait; }'
 			. $f . ' .cvb-skickar { display: inline-block; margin-left: 1em; font-style: italic; }'
+			. $f . ' .wpcf7-not-valid-tip { display: block; }'
 			. $f . ' .cvb-skickar.cvb-fel { display: block; margin: 1em 0 0; padding: .8em 1em; font-style: normal; color: #8a1f11; background: #fdecea; border-left: 4px solid #c0392b; }';
 	}
 

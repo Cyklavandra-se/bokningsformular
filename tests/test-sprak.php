@@ -184,6 +184,10 @@ $h = CV_Bokningsval::filter_form_html( $fx );
 ok( false !== strpos( $h, 'Resenär 1 (huvudresenär)</strong>' ) && false !== strpos( $h, 'cvb-cykel' ), 'cykelresa: rubriken och cykelraden finns kvar' );
 WPCF7_ContactForm::$attr = '';
 
+$css = CV_Bokningsval::form_css();
+ok( false !== strpos( $css, '.wpcf7-not-valid-tip { display: block; }' ), 'CSS: felmeddelandena på egen rad' );
+ok( false !== strpos( $css, 'label:has([name="antal"]) { display: block; margin-top: 1em; margin-bottom: 1.5em; }' ), 'CSS: luft under Antal resenärer' );
+
 echo "\n--- Skript medan bokningen skickas ---\n";
 if ( ! function_exists( 'wp_json_encode' ) ) {
 	function wp_json_encode( $d, $o = 0 ) { return json_encode( $d, $o ); }
