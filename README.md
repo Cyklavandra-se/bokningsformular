@@ -71,7 +71,7 @@ Längst ner går det att läsa in och ladda ner CSV. Flikarna BIKE och HIKE i *B
 
 | Inställning | I formuläret |
 |---|---|
-| Typ: Vandring | Ingen längd, cykel eller hjälm |
+| Typ: Vandring | Ingen längd, cykel eller hjälm, och ingen rubrik för resenär 1 (bokarens namn står redan överst). Resenär 2–8 visas med namnfält som vanligt. |
 | Cykeltyper | Bara de ikryssade cyklarna i listan. Är bara en ikryssad blir den förvald. |
 | Hjälm: Att hyra | *Hyr hjälm* och *Tar med egen* |
 | Hjälm: Ingår | *Hjälm (gratis)* och *Tar med egen* |
@@ -84,6 +84,8 @@ Längst ner går det att läsa in och ladda ner CSV. Flikarna BIKE och HIKE i *B
 Knappen gråas ut och texten "Skickar din bokning …" visas bredvid den (på formulärets språk), och sidan scrollar ner till rutan där svaret kommer. Är något fält fel scrollar sidan i stället upp till fältet, och knappen går att klicka på igen. Formuläret behöver inte ändras.
 
 Kommer inget svar från sajten (efter 60 sekunder, eller direkt om servern svarar med ett fel) visas i en röd ruta: "Vi fick inget svar och vet inte om bokningen kom fram. Kontakta oss på info@cyklavandra.se, så kontrollerar vi det, innan du försöker igen." Tidigare snurrade formuläret bara vidare. Får ni ett sådant mejl: titta i Flamingo om bokningen kom in.
+
+Är ett obligatoriskt fält tomt eller fel står felmeddelandet (t.ex. "Fältet är obligatoriskt.") på en egen rad under fältet, inte ihop med nästa fälts rubrik.
 
 ### Kontroller när kunden bokar
 
