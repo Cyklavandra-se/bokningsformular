@@ -1,7 +1,7 @@
 <h3>Reserva</h3>
-<p>En emplenar el formulari de sota, fa una reserva. Per això, abans de continuar, és important que hagi llegit com reservem els nostres viatges autoguiats; trobarà aquesta informació aquí: <a href="https://cyklavandra.se/ca/informacio/reserva/" target="_blank">Reserva de viatges autoguiats</a>.</p>
+<p>En emplenar el formulari de sota, feu una reserva. Per això, abans de continuar, és important que hàgiu llegit com reservem els nostres viatges pel vostre compte; trobareu aquesta informació aquí: <a href="https://cyklavandra.se/ca/informacio/reserva/" target="_blank">Reserva de viatges pel vostre compte</a>.</p>
 &nbsp;
-<p>La reserva és vinculant si hi ha places disponibles, i un possible canvi de data posterior només es fa en cas d'urgència i amb un recàrrec. Si no hi ha places, intentarem trobar-li una alternativa.</p>
+<p>La reserva és vinculant si hi ha places disponibles, i un possible canvi de data posterior només es fa en cas d'urgència i amb un recàrrec. Si no hi ha places, intentarem trobar-vos una alternativa.</p>
 &nbsp;<br>
 [dynamichidden your-subject "CF7_get_post_var key='title'"]
 
@@ -51,10 +51,10 @@
 <p>&nbsp;</p>
 
 <strong>Viatger 1 (viatger principal)</strong>
-<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-1 min:100 max:220] </label><label> Bicicleta [select* cykel-1 include_blank "Bicicleta normal" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-1 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-1 min:100 max:220] </label><label> Bicicleta [select* cykel-1 include_blank "Bicicleta estàndard" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-1 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
 
 [group resenar-2]
-<p class="faktura-hjalp">Viatgen en diversos grups i cadascun vol la seva pròpia factura? Introdueixin els viatgers grup per grup i triïn «Factura separada» per a la primera persona de cada grup que hagi de rebre factura. Els viatgers que vénen a continuació aniran a la mateixa factura.</p>
+<p class="faktura-hjalp">Viatgeu en diversos grups i cadascun vol la seva pròpia factura? Introduïu els viatgers grup per grup i trieu «Factura separada» per a la primera persona de cada grup que hagi de rebre factura. Els viatgers que vénen a continuació aniran a la mateixa factura.</p>
 <strong>Viatger 2</strong>
 <div class="resenar-rad"><label> Nom i cognoms [text* namn-2] </label></div>
 <div class="faktura-val-rad">[radio faktura-2 use_label_element default:1 "Sense factura pròpia" "Factura separada"]</div>
@@ -66,7 +66,7 @@
 <label class="fa-epost"> Correu electrònic per a la factura [email epost-2 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-2 min:100 max:220] </label><label> Bicicleta [select* cykel-2 include_blank "Bicicleta normal" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-2 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-2 min:100 max:220] </label><label> Bicicleta [select* cykel-2 include_blank "Bicicleta estàndard" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-2 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
 [/group]
 
 [group resenar-3]
@@ -81,7 +81,7 @@
 <label class="fa-epost"> Correu electrònic per a la factura [email epost-3 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-3 min:100 max:220] </label><label> Bicicleta [select* cykel-3 include_blank "Bicicleta normal" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-3 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-3 min:100 max:220] </label><label> Bicicleta [select* cykel-3 include_blank "Bicicleta estàndard" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-3 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
 [/group]
 
 [group resenar-4]
@@ -96,7 +96,7 @@
 <label class="fa-epost"> Correu electrònic per a la factura [email epost-4 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-4 min:100 max:220] </label><label> Bicicleta [select* cykel-4 include_blank "Bicicleta normal" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-4 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-4 min:100 max:220] </label><label> Bicicleta [select* cykel-4 include_blank "Bicicleta estàndard" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-4 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
 [/group]
 
 [group resenar-5]
@@ -111,7 +111,7 @@
 <label class="fa-epost"> Correu electrònic per a la factura [email epost-5 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-5 min:100 max:220] </label><label> Bicicleta [select* cykel-5 include_blank "Bicicleta normal" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-5 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-5 min:100 max:220] </label><label> Bicicleta [select* cykel-5 include_blank "Bicicleta estàndard" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-5 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
 [/group]
 
 [group resenar-6]
@@ -126,7 +126,7 @@
 <label class="fa-epost"> Correu electrònic per a la factura [email epost-6 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-6 min:100 max:220] </label><label> Bicicleta [select* cykel-6 include_blank "Bicicleta normal" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-6 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-6 min:100 max:220] </label><label> Bicicleta [select* cykel-6 include_blank "Bicicleta estàndard" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-6 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
 [/group]
 
 [group resenar-7]
@@ -141,7 +141,7 @@
 <label class="fa-epost"> Correu electrònic per a la factura [email epost-7 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-7 min:100 max:220] </label><label> Bicicleta [select* cykel-7 include_blank "Bicicleta normal" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-7 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-7 min:100 max:220] </label><label> Bicicleta [select* cykel-7 include_blank "Bicicleta estàndard" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-7 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
 [/group]
 
 [group resenar-8]
@@ -156,8 +156,8 @@
 <label class="fa-epost"> Correu electrònic per a la factura [email epost-8 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-8 min:100 max:220] </label><label> Bicicleta [select* cykel-8 include_blank "Bicicleta normal" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-8 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
-<em>Són més de 8? Indiquin els noms dels altres viatgers a Altra informació i, en els viatges en bicicleta, també l'alçada, la bicicleta i el casc.</em>
+<div class="resenar-rad cvb-cykel"><label> Alçada (cm) [number* langd-8 min:100 max:220] </label><label> Bicicleta [select* cykel-8 include_blank "Bicicleta estàndard" "Bicicleta elèctrica" "Bicicleta esportiva" "Porto la meva" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casc [select* hjalm-8 include_blank "Llogar casc" "Porto el meu" "Casc (gratuït)"] </label></div>
+<em>Sou més de 8? Indiqueu els noms dels altres viatgers a Altra informació i, en els viatges en bicicleta, també l'alçada, la bicicleta i el casc.</em>
 [/group]
 
 <p>&nbsp;</p>
@@ -166,9 +166,9 @@
 
 [acceptance villkor] He llegit i accepto les <a href="https://cyklavandra.se/ca/informacio/reserva/" target="_blank">condicions de reserva</a> i sóc conscient que la reserva és vinculant. [/acceptance]
 <br>
-[acceptance gdpr-samtycke] Accepto que guardin les meves dades per gestionar la reserva. [/acceptance]
+[acceptance gdpr-samtycke] Accepto que guardeu les meves dades per gestionar la reserva. [/acceptance]
 <br>
-[mc4wp_checkbox "&nbsp;Vull rebre el seu butlletí."]
+[mc4wp_checkbox "&nbsp;Vull rebre el vostre butlletí."]
 <p>&nbsp;</p>
 [submit "RESERVAR VIATGE"]
 

@@ -1,7 +1,7 @@
 <h3>Reserva</h3>
-<p>Al completar el formulario de abajo, realiza una reserva. Por eso, antes de continuar, es importante que haya leído cómo reservamos nuestros viajes autoguiados; encontrará esa información aquí: <a href="https://cyklavandra.se/es/informacion/reserva/" target="_blank">Reserva de viajes autoguiados</a>.</p>
+<p>Al completar el formulario de abajo, hacéis una reserva. Por eso, antes de continuar, es importante que hayáis leído cómo reservamos nuestros viajes por libre; encontraréis esa información aquí: <a href="https://cyklavandra.se/es/informacion/reserva/" target="_blank">Reserva de viajes por libre</a>.</p>
 &nbsp;
-<p>La reserva es vinculante si hay plazas disponibles, y un posible cambio de fecha posterior solo se realiza en caso de urgencia y con un recargo. Si no hay plazas, intentaremos encontrarle una alternativa.</p>
+<p>La reserva es vinculante si hay plazas disponibles, y un posible cambio de fecha posterior solo se hace en caso de urgencia y con un recargo. Si no hay plazas, intentaremos encontraros una alternativa.</p>
 &nbsp;<br>
 [dynamichidden your-subject "CF7_get_post_var key='title'"]
 
@@ -51,10 +51,10 @@
 <p>&nbsp;</p>
 
 <strong>Viajero 1 (viajero principal)</strong>
-<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-1 min:100 max:220] </label><label> Bicicleta [select* cykel-1 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-1 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-1 min:100 max:220] </label><label> Bicicleta [select* cykel-1 include_blank "Bicicleta estándar" "Bicicleta eléctrica" "Bicicleta deportiva" "Llevo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-1 include_blank "Alquilar casco" "Llevo el mío" "Casco (gratis)"] </label></div>
 
 [group resenar-2]
-<p class="faktura-hjalp">¿Viajan en varios grupos y cada uno quiere su propia factura? Introduzcan a los viajeros grupo por grupo y elijan «Factura separada» para la primera persona de cada grupo que deba recibir factura. Los viajeros que vienen a continuación irán en la misma factura.</p>
+<p class="faktura-hjalp">¿Viajáis en varios grupos y cada uno quiere su propia factura? Introducid a los viajeros grupo por grupo y elegid «Factura separada» para la primera persona de cada grupo que deba recibir factura. Los viajeros que vienen a continuación irán en la misma factura.</p>
 <strong>Viajero 2</strong>
 <div class="resenar-rad"><label> Nombre y apellidos [text* namn-2] </label></div>
 <div class="faktura-val-rad">[radio faktura-2 use_label_element default:1 "Sin factura propia" "Factura separada"]</div>
@@ -66,7 +66,7 @@
 <label class="fa-epost"> Correo electrónico para la factura [email epost-2 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-2 min:100 max:220] </label><label> Bicicleta [select* cykel-2 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-2 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-2 min:100 max:220] </label><label> Bicicleta [select* cykel-2 include_blank "Bicicleta estándar" "Bicicleta eléctrica" "Bicicleta deportiva" "Llevo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-2 include_blank "Alquilar casco" "Llevo el mío" "Casco (gratis)"] </label></div>
 [/group]
 
 [group resenar-3]
@@ -81,7 +81,7 @@
 <label class="fa-epost"> Correo electrónico para la factura [email epost-3 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-3 min:100 max:220] </label><label> Bicicleta [select* cykel-3 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-3 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-3 min:100 max:220] </label><label> Bicicleta [select* cykel-3 include_blank "Bicicleta estándar" "Bicicleta eléctrica" "Bicicleta deportiva" "Llevo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-3 include_blank "Alquilar casco" "Llevo el mío" "Casco (gratis)"] </label></div>
 [/group]
 
 [group resenar-4]
@@ -96,7 +96,7 @@
 <label class="fa-epost"> Correo electrónico para la factura [email epost-4 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-4 min:100 max:220] </label><label> Bicicleta [select* cykel-4 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-4 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-4 min:100 max:220] </label><label> Bicicleta [select* cykel-4 include_blank "Bicicleta estándar" "Bicicleta eléctrica" "Bicicleta deportiva" "Llevo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-4 include_blank "Alquilar casco" "Llevo el mío" "Casco (gratis)"] </label></div>
 [/group]
 
 [group resenar-5]
@@ -111,7 +111,7 @@
 <label class="fa-epost"> Correo electrónico para la factura [email epost-5 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-5 min:100 max:220] </label><label> Bicicleta [select* cykel-5 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-5 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-5 min:100 max:220] </label><label> Bicicleta [select* cykel-5 include_blank "Bicicleta estándar" "Bicicleta eléctrica" "Bicicleta deportiva" "Llevo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-5 include_blank "Alquilar casco" "Llevo el mío" "Casco (gratis)"] </label></div>
 [/group]
 
 [group resenar-6]
@@ -126,7 +126,7 @@
 <label class="fa-epost"> Correo electrónico para la factura [email epost-6 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-6 min:100 max:220] </label><label> Bicicleta [select* cykel-6 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-6 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-6 min:100 max:220] </label><label> Bicicleta [select* cykel-6 include_blank "Bicicleta estándar" "Bicicleta eléctrica" "Bicicleta deportiva" "Llevo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-6 include_blank "Alquilar casco" "Llevo el mío" "Casco (gratis)"] </label></div>
 [/group]
 
 [group resenar-7]
@@ -141,7 +141,7 @@
 <label class="fa-epost"> Correo electrónico para la factura [email epost-7 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-7 min:100 max:220] </label><label> Bicicleta [select* cykel-7 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-7 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-7 min:100 max:220] </label><label> Bicicleta [select* cykel-7 include_blank "Bicicleta estándar" "Bicicleta eléctrica" "Bicicleta deportiva" "Llevo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-7 include_blank "Alquilar casco" "Llevo el mío" "Casco (gratis)"] </label></div>
 [/group]
 
 [group resenar-8]
@@ -156,8 +156,8 @@
 <label class="fa-epost"> Correo electrónico para la factura [email epost-8 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-8 min:100 max:220] </label><label> Bicicleta [select* cykel-8 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-8 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
-<em>¿Son más de 8? Indiquen los nombres de los demás viajeros en Otra información y, en los viajes en bicicleta, también la altura, la bicicleta y el casco.</em>
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-8 min:100 max:220] </label><label> Bicicleta [select* cykel-8 include_blank "Bicicleta estándar" "Bicicleta eléctrica" "Bicicleta deportiva" "Llevo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-8 include_blank "Alquilar casco" "Llevo el mío" "Casco (gratis)"] </label></div>
+<em>¿Sois más de 8? Indicad los nombres de los demás viajeros en Otra información y, en los viajes en bicicleta, también la altura, la bicicleta y el casco.</em>
 [/group]
 
 <p>&nbsp;</p>
@@ -166,9 +166,9 @@
 
 [acceptance villkor] He leído y acepto las <a href="https://cyklavandra.se/es/informacion/reserva/" target="_blank">condiciones de reserva</a> y entiendo que la reserva es vinculante. [/acceptance]
 <br>
-[acceptance gdpr-samtycke] Acepto que guarden mis datos para gestionar la reserva. [/acceptance]
+[acceptance gdpr-samtycke] Acepto que guardéis mis datos para gestionar la reserva. [/acceptance]
 <br>
-[mc4wp_checkbox "&nbsp;Deseo recibir su boletín."]
+[mc4wp_checkbox "&nbsp;Deseo recibir vuestro boletín."]
 <p>&nbsp;</p>
 [submit "RESERVAR VIAJE"]
 

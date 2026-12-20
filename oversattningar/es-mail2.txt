@@ -4,10 +4,10 @@ RESERVA [_post_title]
 Meddelande (Message body):
 Hola, [mc4wp-FNAME]:
 
-Esta es una confirmación automática de que hemos recibido su reserva de [_post_title].
-Ahora comprobamos la disponibilidad y le responderemos con una confirmación lo antes posible.
+Esta es una confirmación automática de que hemos recibido vuestra reserva de [_post_title].
+Ahora comprobamos la disponibilidad y os responderemos con una confirmación lo antes posible.
 
-Sus datos:
+Vuestros datos:
 
 Nombre: [mc4wp-FNAME] [mc4wp-LNAME]
 Correo electrónico: [your-email]
@@ -34,9 +34,9 @@ Viajeros:
 Otra información:
 [ovrig-info]
 
-[cvb-hjalm-nej]Tenga en cuenta que el proveedor no alquila cascos y que deberán traer los suyos.
+[cvb-hjalm-nej]Tened en cuenta que el proveedor no alquila cascos y que deberéis traer los vuestros.
 
-[/cvb-hjalm-nej]La reserva es vinculante si hay plazas disponibles. Si no hay plazas en la fecha solicitada, nos pondremos en contacto con usted con propuestas alternativas.
+[/cvb-hjalm-nej]La reserva es vinculante si hay plazas disponibles. Si no hay plazas en la fecha solicitada, nos pondremos en contacto con vosotros con propuestas alternativas.
 
 Saludos cordiales
 Cykla & Vandra

@@ -1,5 +1,5 @@
 <h3>Buchung</h3>
-<p>Mit dem Ausfüllen des untenstehenden Formulars nehmen Sie eine Buchung vor. Bevor Sie fortfahren, ist es daher wichtig, dass Sie gelesen haben, wie wir unsere Reisen auf eigene Faust buchen – diese Informationen finden Sie hier: <a href="https://cyklavandra.se/de/information/buchung/" target="_blank">Buchung von Reisen auf eigene Faust</a>.</p>
+<p>Mit dem Ausfüllen des untenstehenden Formulars nehmen Sie eine Buchung vor. Bevor Sie fortfahren, ist es daher wichtig, dass Sie gelesen haben, wie wir unsere individuellen Reisen buchen – diese Informationen finden Sie hier: <a href="https://cyklavandra.se/de/information/buchung/" target="_blank">Buchung individueller Reisen</a>.</p>
 &nbsp;
 <p>Die Buchung ist verbindlich, sofern Plätze verfügbar sind. Eine spätere Änderung des Datums ist nur in Notfällen und gegen eine Gebühr möglich. Sind keine Plätze frei, versuchen wir, eine Alternative für Sie zu finden.</p>
 &nbsp;<br>
@@ -51,7 +51,7 @@
 <p>&nbsp;</p>
 
 <strong>Reisende/r 1 (Hauptreisende/r)</strong>
-<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-1 min:100 max:220] </label><label> Fahrrad [select* cykel-1 include_blank "Normales Fahrrad" "E-Bike" "Sportliches Fahrrad" "Eigenes Fahrrad" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-1 include_blank "Helm mieten" "Eigener Helm" "Helm (kostenlos)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-1 min:100 max:220] </label><label> Fahrrad [select* cykel-1 include_blank "Standardrad" "E-Bike" "Sportrad" "Bringe eigenes mit" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-1 include_blank "Helm mieten" "Bringe eigenen mit" "Helm (kostenlos)"] </label></div>
 
 [group resenar-2]
 <p class="faktura-hjalp">Reisen Sie in mehreren Gruppen, die jeweils eine eigene Rechnung wünschen? Tragen Sie die Reisenden Gruppe für Gruppe ein und wählen Sie „Separate Rechnung“ für die erste Person jeder Gruppe, die eine eigene Rechnung erhalten soll. Die nachfolgenden Reisenden kommen auf dieselbe Rechnung.</p>
@@ -66,7 +66,7 @@
 <label class="fa-epost"> E-Mail-Adresse für die Rechnung [email epost-2 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-2 min:100 max:220] </label><label> Fahrrad [select* cykel-2 include_blank "Normales Fahrrad" "E-Bike" "Sportliches Fahrrad" "Eigenes Fahrrad" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-2 include_blank "Helm mieten" "Eigener Helm" "Helm (kostenlos)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-2 min:100 max:220] </label><label> Fahrrad [select* cykel-2 include_blank "Standardrad" "E-Bike" "Sportrad" "Bringe eigenes mit" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-2 include_blank "Helm mieten" "Bringe eigenen mit" "Helm (kostenlos)"] </label></div>
 [/group]
 
 [group resenar-3]
@@ -81,7 +81,7 @@
 <label class="fa-epost"> E-Mail-Adresse für die Rechnung [email epost-3 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-3 min:100 max:220] </label><label> Fahrrad [select* cykel-3 include_blank "Normales Fahrrad" "E-Bike" "Sportliches Fahrrad" "Eigenes Fahrrad" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-3 include_blank "Helm mieten" "Eigener Helm" "Helm (kostenlos)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-3 min:100 max:220] </label><label> Fahrrad [select* cykel-3 include_blank "Standardrad" "E-Bike" "Sportrad" "Bringe eigenes mit" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-3 include_blank "Helm mieten" "Bringe eigenen mit" "Helm (kostenlos)"] </label></div>
 [/group]
 
 [group resenar-4]
@@ -96,7 +96,7 @@
 <label class="fa-epost"> E-Mail-Adresse für die Rechnung [email epost-4 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-4 min:100 max:220] </label><label> Fahrrad [select* cykel-4 include_blank "Normales Fahrrad" "E-Bike" "Sportliches Fahrrad" "Eigenes Fahrrad" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-4 include_blank "Helm mieten" "Eigener Helm" "Helm (kostenlos)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-4 min:100 max:220] </label><label> Fahrrad [select* cykel-4 include_blank "Standardrad" "E-Bike" "Sportrad" "Bringe eigenes mit" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-4 include_blank "Helm mieten" "Bringe eigenen mit" "Helm (kostenlos)"] </label></div>
 [/group]
 
 [group resenar-5]
@@ -111,7 +111,7 @@
 <label class="fa-epost"> E-Mail-Adresse für die Rechnung [email epost-5 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-5 min:100 max:220] </label><label> Fahrrad [select* cykel-5 include_blank "Normales Fahrrad" "E-Bike" "Sportliches Fahrrad" "Eigenes Fahrrad" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-5 include_blank "Helm mieten" "Eigener Helm" "Helm (kostenlos)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-5 min:100 max:220] </label><label> Fahrrad [select* cykel-5 include_blank "Standardrad" "E-Bike" "Sportrad" "Bringe eigenes mit" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-5 include_blank "Helm mieten" "Bringe eigenen mit" "Helm (kostenlos)"] </label></div>
 [/group]
 
 [group resenar-6]
@@ -126,7 +126,7 @@
 <label class="fa-epost"> E-Mail-Adresse für die Rechnung [email epost-6 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-6 min:100 max:220] </label><label> Fahrrad [select* cykel-6 include_blank "Normales Fahrrad" "E-Bike" "Sportliches Fahrrad" "Eigenes Fahrrad" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-6 include_blank "Helm mieten" "Eigener Helm" "Helm (kostenlos)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-6 min:100 max:220] </label><label> Fahrrad [select* cykel-6 include_blank "Standardrad" "E-Bike" "Sportrad" "Bringe eigenes mit" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-6 include_blank "Helm mieten" "Bringe eigenen mit" "Helm (kostenlos)"] </label></div>
 [/group]
 
 [group resenar-7]
@@ -141,7 +141,7 @@
 <label class="fa-epost"> E-Mail-Adresse für die Rechnung [email epost-7 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-7 min:100 max:220] </label><label> Fahrrad [select* cykel-7 include_blank "Normales Fahrrad" "E-Bike" "Sportliches Fahrrad" "Eigenes Fahrrad" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-7 include_blank "Helm mieten" "Eigener Helm" "Helm (kostenlos)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-7 min:100 max:220] </label><label> Fahrrad [select* cykel-7 include_blank "Standardrad" "E-Bike" "Sportrad" "Bringe eigenes mit" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-7 include_blank "Helm mieten" "Bringe eigenen mit" "Helm (kostenlos)"] </label></div>
 [/group]
 
 [group resenar-8]
@@ -156,7 +156,7 @@
 <label class="fa-epost"> E-Mail-Adresse für die Rechnung [email epost-8 autocomplete:off] </label>
 </div>
 [/group]
-<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-8 min:100 max:220] </label><label> Fahrrad [select* cykel-8 include_blank "Normales Fahrrad" "E-Bike" "Sportliches Fahrrad" "Eigenes Fahrrad" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-8 include_blank "Helm mieten" "Eigener Helm" "Helm (kostenlos)"] </label></div>
+<div class="resenar-rad cvb-cykel"><label> Körpergröße (cm) [number* langd-8 min:100 max:220] </label><label> Fahrrad [select* cykel-8 include_blank "Standardrad" "E-Bike" "Sportrad" "Bringe eigenes mit" "Gravelbike" "Kinderfahrrad"] </label><label> Helm [select* hjalm-8 include_blank "Helm mieten" "Bringe eigenen mit" "Helm (kostenlos)"] </label></div>
 <em>Sind Sie mehr als 8 Personen? Geben Sie die Namen der übrigen Reisenden unter Weitere Informationen an, bei Radreisen auch Körpergröße, Fahrrad und Helm.</em>
 [/group]
 

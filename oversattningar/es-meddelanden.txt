@@ -1,17 +1,17 @@
 Sender's message was sent successfully
-Gracias, su solicitud de reserva se ha enviado. Le responderemos lo antes posible.
+Gracias, vuestra solicitud de reserva se ha enviado. Os responderemos lo antes posible.
 
 Sender's message failed to send
-Se ha producido un error al enviar su solicitud de reserva. Escríbanos a: info@cyklavandra.se
+Se ha producido un error al enviar vuestra solicitud de reserva. Escribidnos a: info@cyklavandra.se
 
 Validation errors occurred
-Uno o más campos contienen un error. Revíselos e inténtelo de nuevo.
+Uno o más campos contienen un error. Revisadlos y volved a intentarlo.
 
 Submission was referred to as spam
-Se ha producido un error al enviar su mensaje. Inténtelo de nuevo más tarde.
+Se ha producido un error al enviar vuestro mensaje. Volved a intentarlo más tarde.
 
 There are terms that the sender must accept
-Debe aceptar las condiciones antes de enviar su mensaje.
+Debéis aceptar las condiciones antes de enviar el mensaje.
 
 There is a field that the sender must fill in
 Este campo es obligatorio.
@@ -23,16 +23,16 @@ There is a field with input that is shorter than the minimum allowed length
 El texto del campo es demasiado corto.
 
 There is a field with an invalid email address
-Introduzca una dirección de correo electrónico válida.
+Introducid una dirección de correo electrónico válida.
 
 There is a field with an invalid phone number
-Introduzca un número de teléfono válido.
+Introducid un número de teléfono válido.
 
 There is a field with an invalid number
-Introduzca un número válido.
+Introducid un número válido.
 
 There is a field with an invalid date
-Introduzca una fecha válida.
+Introducid una fecha válida.
 
 Uploading a file fails for any reason
 Se ha producido un error desconocido al subir el archivo.
@@ -68,10 +68,10 @@ Number format that the sender entered is invalid
 El formato del número no es válido.
 
 Number is smaller than minimum limit
-Introduzca una altura entre 100 y 220 cm.
+Introducid una altura entre 100 y 220 cm.
 
 Number is larger than maximum limit
-Introduzca una altura entre 100 y 220 cm.
+Introducid una altura entre 100 y 220 cm.
 
 Sender does not enter the correct answer to the quiz
 La respuesta al cuestionario es incorrecta.
