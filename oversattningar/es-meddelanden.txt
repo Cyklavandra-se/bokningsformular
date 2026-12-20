@@ -59,7 +59,7 @@ Date format that the sender entered is invalid
 El formato de la fecha es incorrecto.
 
 Date is earlier than minimum limit
-La fecha de llegada debe ser como mínimo dentro de 7 días.
+La fecha de llegada debe ser como mínimo dentro de 14 días.
 
 Date is later than maximum limit
 La fecha es posterior a la última fecha permitida.

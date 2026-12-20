@@ -59,7 +59,7 @@ Date format that the sender entered is invalid
 Päivämäärän muoto on virheellinen.
 
 Date is earlier than minimum limit
-Saapumispäivän on oltava vähintään 7 päivän päässä.
+Saapumispäivän on oltava vähintään 14 päivän päässä.
 
 Date is later than maximum limit
 Päivämäärä on myöhäisempi kuin sallittu.

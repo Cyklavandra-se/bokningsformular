@@ -59,7 +59,7 @@ Date format that the sender entered is invalid
 The date format is incorrect.
 
 Date is earlier than minimum limit
-The arrival date must be at least 7 days from today.
+The arrival date must be at least 14 days from today.
 
 Date is later than maximum limit
 The date is later than the latest date allowed.

@@ -27,7 +27,7 @@
     [tel* telefon autocomplete:tel] </label>
 
 <label> Saapumispäivä (ohjelman 1. päivä)
-    [date* datum min:today+7days] </label>
+    [date* datum min:today+14days] </label>
 
 <div class="cvb-rum"><label> Majoitusluokka
 [select* rumskategori include_blank "Standard" "Superior" "Merinäköala" "Luokka A" "Luokka B" "Charm" "Premium" "Taso A" "Taso B"]</label></div>

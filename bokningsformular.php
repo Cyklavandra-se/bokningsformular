@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.24.0
+ * Version: 1.25.0
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -706,6 +706,14 @@ final class CV_Bokningsval {
 		return self::tag_set( $tag, 'basetype', rtrim( (string) self::tag_get( $tag, 'basetype' ), '*' ) );
 	}
 
+	/**
+	 * Tidigaste ankomstdatum: så många dagar från dagens datum (Pär, 2026-12-20; 7 dagar
+	 * i formuläret före 1.25.0). Gäller fältet datum i bokningsformuläret, både
+	 * datumväljaren (min-attributet) och kontrollen på servern, oavsett vad som står i
+	 * formuläret på respektive språk.
+	 */
+	const MIN_DAYS = 14;
+
 	public static function filter_form_tag( $tag, $replace = false ) {
 		$name = self::tag_get( $tag, 'name' );
 		if ( ! is_string( $name ) || '' === $name ) {
@@ -717,7 +725,8 @@ final class CV_Bokningsval {
 		$is_height = (bool) preg_match( '/^langd-\d+$/', $name );
 		$is_ins    = in_array( $name, array( 'cykelforsakring', 'assistansforsakring' ), true );
 		$is_room   = 'rumskategori' === $name;
-		if ( ! $is_bike && ! $is_helmet && ! $is_height && ! $is_ins && ! $is_room ) {
+		$is_date   = 'datum' === $name && 'date' === rtrim( (string) self::tag_get( $tag, 'basetype' ), '*' );
+		if ( ! $is_bike && ! $is_helmet && ! $is_height && ! $is_ins && ! $is_room && ! $is_date ) {
 			return $tag;
 		}
 
@@ -728,6 +737,15 @@ final class CV_Bokningsval {
 		// "Hjälm (gratis)" och "Sportig cykel". Vid visning och inskick finns reskoden.
 		if ( '' === self::current_tripcode() ) {
 			return $tag;
+		}
+
+		// Ankomstdatum: tidigast MIN_DAYS dagar fram, oavsett formulärets min:-värde.
+		if ( $is_date ) {
+			$options = array_values( array_filter( (array) self::tag_get( $tag, 'options' ), function ( $o ) {
+				return 0 !== strpos( (string) $o, 'min:' );
+			} ) );
+			$options[] = 'min:today+' . (int) self::MIN_DAYS . 'days';
+			return self::tag_set( $tag, 'options', $options );
 		}
 
 		$s = self::current_settings();

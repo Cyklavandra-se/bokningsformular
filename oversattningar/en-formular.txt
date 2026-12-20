@@ -27,7 +27,7 @@
     [tel* telefon autocomplete:tel] </label>
 
 <label> Arrival date (day 1 of the itinerary)
-    [date* datum min:today+7days] </label>
+    [date* datum min:today+14days] </label>
 
 <div class="cvb-rum"><label> Accommodation category
 [select* rumskategori include_blank "Standard" "Superior" "Sea view" "Category A" "Category B" "Charm" "Premium" "Level A" "Level B"]</label></div>

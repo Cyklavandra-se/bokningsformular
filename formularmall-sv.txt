@@ -27,7 +27,7 @@
     [tel* telefon autocomplete:tel] </label>
 
 <label> Ankomstdatum (dag 1 i programmet)
-    [date* datum min:today+7days] </label>
+    [date* datum min:today+14days] </label>
 
 <div class="cvb-rum"><label> Boendekategori
 [select* rumskategori include_blank "Standard" "Superior" "Havsutsikt" "Kategori A" "Kategori B" "Charm" "Premium" "Nivå A" "Nivå B"]</label></div>

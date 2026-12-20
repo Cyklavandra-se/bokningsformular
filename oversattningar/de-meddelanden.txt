@@ -59,7 +59,7 @@ Date format that the sender entered is invalid
 Das Datumsformat ist falsch.
 
 Date is earlier than minimum limit
-Das Anreisedatum muss mindestens 7 Tage in der Zukunft liegen.
+Das Anreisedatum muss mindestens 14 Tage in der Zukunft liegen.
 
 Date is later than maximum limit
 Das Datum liegt nach dem spätesten zulässigen Datum.

@@ -59,7 +59,7 @@ Date format that the sender entered is invalid
 El format de la data és incorrecte.
 
 Date is earlier than minimum limit
-La data d'arribada ha de ser com a mínim d'aquí a 7 dies.
+La data d'arribada ha de ser com a mínim d'aquí a 14 dies.
 
 Date is later than maximum limit
 La data és posterior a la data màxima permesa.

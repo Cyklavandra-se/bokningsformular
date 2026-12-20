@@ -59,7 +59,7 @@ Date format that the sender entered is invalid
 Datoformatet er forkert.
 
 Date is earlier than minimum limit
-Ankomstdatoen skal være mindst 7 dage frem i tiden.
+Ankomstdatoen skal være mindst 14 dage frem i tiden.
 
 Date is later than maximum limit
 Datoen er efter den senest tilladte.

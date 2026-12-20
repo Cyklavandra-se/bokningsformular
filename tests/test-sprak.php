@@ -188,6 +188,23 @@ $css = CV_Bokningsval::form_css();
 ok( false !== strpos( $css, '.wpcf7-not-valid-tip { display: block; }' ), 'CSS: felmeddelandena på egen rad' );
 ok( false !== strpos( $css, 'label:has([name="antal"]) { display: block; margin-top: 1em; margin-bottom: 1.5em; }' ), 'CSS: luft under Antal resenärer' );
 
+echo "\n--- Tidigaste ankomstdatum (14 dagar, 2026-12-20) ---\n";
+$GLOBALS['opts']['cvb_settings']['DATUM-1'] = CV_Bokningsval::sanitize_row( array( 'typ' => 'cykel', 'vanlig' => 1 ) );
+$_POST = array();
+WPCF7_ContactForm::$attr = 'DATUM-1';
+$d = CV_Bokningsval::filter_form_tag( mk( 'date*', 'datum', array(), array( 'min:today+7days' ) ) );
+ok( array( 'min:today+14days' ) === $d->options, 'datum: min blir today+14days' );
+$d = CV_Bokningsval::filter_form_tag( mk( 'date*', 'datum', array(), array() ) );
+ok( array( 'min:today+14days' ) === $d->options, 'datum utan min i formuläret får min' );
+$d = CV_Bokningsval::filter_form_tag( mk( 'text*', 'datum', array(), array( 'min:5' ) ) );
+ok( array( 'min:5' ) === $d->options, 'fält som inte är datumfält rörs inte' );
+$d = CV_Bokningsval::filter_form_tag( mk( 'date', 'annat-datum', array(), array( 'min:today' ) ) );
+ok( array( 'min:today' ) === $d->options, 'andra datumfält rörs inte' );
+WPCF7_ContactForm::$attr = '';
+$d = CV_Bokningsval::filter_form_tag( mk( 'date*', 'datum', array(), array( 'min:today+7days' ) ) );
+ok( array( 'min:today+7days' ) === $d->options, 'utan reskod: formuläret orört' );
+ok( false !== strpos( file_get_contents( __DIR__ . '/../formularmall-sv.txt' ), '[date* datum min:today+14days]' ), 'mallen har 14 dagar' );
+
 echo "\n--- Skript medan bokningen skickas ---\n";
 if ( ! function_exists( 'wp_json_encode' ) ) {
 	function wp_json_encode( $d, $o = 0 ) { return json_encode( $d, $o ); }

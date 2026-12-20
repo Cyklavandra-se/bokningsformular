@@ -59,7 +59,7 @@ Date format that the sender entered is invalid
 Snið dagsetningarinnar er rangt.
 
 Date is earlier than minimum limit
-Komudagurinn verður að vera að minnsta kosti 7 dögum fram í tímann.
+Komudagurinn verður að vera að minnsta kosti 14 dögum fram í tímann.
 
 Date is later than maximum limit
 Dagsetningin er seinna en leyfilegt er.
