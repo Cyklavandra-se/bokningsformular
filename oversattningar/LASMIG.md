@@ -13,3 +13,5 @@ Språk: `no` (norska, bara formuläret: återskapat 2026-11-30 från sajtens nor
 Strukturen är kontrollerad med tilläggets `compare_structure()` och `compare_mail()`: samma fält, samma ordning och samma antal alternativ som det svenska formuläret, och alla taggar i Mail (2). Ändras det svenska formuläret måste filerna göras om.
 
 Mail (1), mailet till oss, översätts inte: snippeten *alltid på svenska till oss* använder alltid den svenska mallen.
+
+`uppdrag-sprak-och-datum.md` (2026-12-20) är en instruktion att klistra in i en chatt med webbläsarstyrning: datumgränsen 14 dagar i de befintliga formulären och de tyska, spanska och katalanska översättningarna.
