@@ -222,5 +222,54 @@ $html = CV_Bokningsval::add_form_css( '<input type="hidden" name="tripcode" valu
 ok( 1 === substr_count( $html, 'id="cvb-form-js"' ), 'skriptet läggs in före bokningsformuläret' );
 ok( false === strpos( CV_Bokningsval::add_form_css( '<input type="hidden" name="tripcode" value="Y">' ), 'cvb-form-js' ), 'bara en gång per sida' );
 
+echo "\n--- Reskoden på översatta formulär (WPML visar formuläret utan kortkodens attribut) ---\n";
+$posts[] = (object) array( 'ID' => 900, 'post_title' => 'Mur (sv)', 'post_type' => 'page', 'post_status' => 'publish', 'post_content' => '[contact-form-7 id="ca124e5" title="Bokningsformulär självguidade v1.0" tripcode="AT-STRMR-07"]' );
+$posts[] = (object) array( 'ID' => 901, 'post_title' => 'Mur (ca)', 'post_type' => 'page', 'post_status' => 'publish', 'post_content' => '[fusion_code]' . base64_encode( '[contact-form-7 id="ca124e5" title="Formulari" tripcode="AT-STRMR-07"]' ) . '[/fusion_code]' );
+$posts[] = (object) array( 'ID' => 902, 'post_title' => 'Mur (de, utan kortkod)', 'post_type' => 'page', 'post_status' => 'publish', 'post_content' => '<p>Text</p>' );
+$GLOBALS['opts']['cvb_settings']['AT-STRMR-07'] = array( 'typ' => 'cykel', 'hjalm' => 'nej', 'vanlig' => 1, 'el' => 1, 'sportig' => 1, 'gravel' => 0, 'egen' => 1, 'stold' => 0, 'assistans' => 0, 'rum' => array( 'a', 'b' ), 'rum_kod' => array( 'a' => 'AT-STRMR-07A', 'b' => 'AT-STRMR-07B' ) );
+$GLOBALS['filter_returns'] = array( 'wpml_default_language' => 'sv', 'wpml_object_id' => 900 );
+$_POST = array();
+WPCF7_ContactForm::$attr = '';
+$GLOBALS['cur'] = 901;
+ok( 'AT-STRMR-07' === CV_Bokningsval::current_tripcode(), 'visning utan attribut: reskoden från sidans kortkod (även i fusion_code)' );
+$b = CV_Bokningsval::filter_form_tag( mk( 'select*', 'cykel-1', array( 'Bicicleta estàndard', 'Bicicleta elèctrica', 'Bicicleta esportiva', 'Porto la meva', 'Bicicleta gravel', 'Bicicleta infantil' ) ) );
+ok( ! in_array( 'Bicicleta gravel', $b->values, true ) && 4 === count( $b->values ), 'katalanska: bara resans cyklar (ingen gravel)' );
+$f = CV_Bokningsval::filter_form_tag( mk( 'select*', 'cykelforsakring', array( 'Sí', 'No' ) ) );
+ok( 'select' === $f->type, 'katalanska: försäkringen som resan saknar blir frivillig' );
+$html = CV_Bokningsval::filter_form_html( '<div class="cvb-stold"><label>Robatori</label></div><p>x</p>' );
+ok( false === strpos( $html, 'cvb-stold' ), 'katalanska: stöldförsäkringen tas bort ur formuläret' );
+$h = CV_Bokningsval::filter_form_tag( mk( 'hidden', 'tripcode', array(), array( 'default:shortcode_attr' ) ) );
+ok( array( 'AT-STRMR-07' ) === $h->values && array() === $h->options, 'det dolda fältet tripcode får reskoden' );
+$GLOBALS['cur'] = 902;
+ok( 'AT-STRMR-07' === CV_Bokningsval::current_tripcode(), 'sida utan kortkod: reskoden från den svenska originalsidan (WPML)' );
+$GLOBALS['cur'] = 0;
+ok( '' === CV_Bokningsval::current_tripcode(), 'ingen sida (valideringsschemat via REST): ingen reskod' );
+$d = CV_Bokningsval::filter_form_tag( mk( 'date*', 'datum', array(), array( 'min:today+7days' ) ) );
+ok( array( 'min:today+7days' ) === $d->options, 'ingen sida: formuläret orört' );
+$h = CV_Bokningsval::filter_form_tag( mk( 'hidden', 'tripcode', array(), array( 'default:shortcode_attr' ) ) );
+ok( array( 'default:shortcode_attr' ) === $h->options, 'ingen sida: det dolda fältet orört' );
+WPCF7_ContactForm::$attr = 'FRSB191';
+$GLOBALS['cur'] = 901;
+$h = CV_Bokningsval::filter_form_tag( mk( 'hidden', 'tripcode', array(), array( 'default:shortcode_attr' ) ) );
+ok( array( 'default:shortcode_attr' ) === $h->options, 'svenska (attributet finns): det dolda fältet som förut' );
+ok( 'FRSB191' === CV_Bokningsval::current_tripcode(), 'svenska: kortkodens attribut går före sidan' );
+WPCF7_ContactForm::$attr = '';
+$GLOBALS['cur'] = 0;
+
+// Inskick från en sida som visades med tomt fält (som en katalansk bokning 2026-12-20).
+$_POST = array( '_wpcf7' => '0', 'tripcode' => '', '_wpcf7_container_post' => '901', 'rumskategori' => '' );
+ok( 'AT-STRMR-07' === CV_Bokningsval::current_tripcode(), 'inskick med tomt fält: reskoden från sidan' );
+$p = CV_Bokningsval::fill_posted_tripcode( array( 'tripcode' => '', 'namn' => 'N' ) );
+ok( 'AT-STRMR-07' === $p['tripcode'], 'inskick med tomt fält: reskoden i mailet och Flamingo' );
+$m = CV_Bokningsval::filter_mail_components( array( 'subject' => 'X', 'body' => "Kod: [cvb-reskod]\n[cvb-stold]Stöld: Sí\n[/cvb-stold][cvb-hjalm-nej]Ingen hjälm[/cvb-hjalm-nej]" ) );
+ok( false === strpos( $m['body'], '[cvb-' ) && false === strpos( $m['body'], 'Stöld' ) && false !== strpos( $m['body'], 'Ingen hjälm' ), 'inskick med tomt fält: mailblocken tolkas' );
+ok( false !== strpos( $m['body'], 'Kod: AT-STRMR-07' ), 'inskick med tomt fält: [cvb-reskod] ersätts' );
+$_POST = array( '_wpcf7' => '0', 'tripcode' => 'NL-1', '_wpcf7_container_post' => '901' );
+ok( 'NL-1' === CV_Bokningsval::current_tripcode(), 'inskick med ifyllt fält: fältets reskod går före sidan' );
+$p = CV_Bokningsval::fill_posted_tripcode( array( 'tripcode' => 'NL-1' ) );
+ok( 'NL-1' === $p['tripcode'], 'ifyllt fält ändras inte' );
+$_POST = array();
+$GLOBALS['filter_returns'] = array();
+
 echo $fel ? "\n$fel FEL\n" : "\nAlla OK\n";
 exit( $fel ? 1 : 0 );

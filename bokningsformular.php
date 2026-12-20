@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.25.1
+ * Version: 1.25.2
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -236,6 +236,7 @@ final class CV_Bokningsval {
 		add_filter( 'wpcf7_form_tag', array( __CLASS__, 'filter_form_tag' ), 20, 2 );
 		add_filter( 'wpcf7_form_elements', array( __CLASS__, 'filter_form_html' ), 20 );
 		add_filter( 'wpcf7_form_elements', array( __CLASS__, 'add_form_css' ), 30 );
+		add_filter( 'wpcf7_posted_data', array( __CLASS__, 'fill_posted_tripcode' ), 5 );
 		add_filter( 'wpcf7_mail_components', array( __CLASS__, 'filter_mail_components' ), 20 );
 		add_filter( 'wpcf7_mail_tag_replaced', array( __CLASS__, 'swedish_mail_value' ), 20, 4 );
 		add_filter( 'gettext_contact-form-7', array( __CLASS__, 'cf7_missing_translations' ), 10, 2 );
@@ -674,7 +675,10 @@ final class CV_Bokningsval {
 	public static function current_tripcode() {
 		// Vid inskick: det dolda fältet [hidden tripcode default:shortcode_attr].
 		if ( isset( $_POST['_wpcf7'], $_POST['tripcode'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-			return self::normalize_code( wp_unslash( $_POST['tripcode'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+			$code = self::normalize_code( wp_unslash( $_POST['tripcode'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+			// Tomt fält (översatt formulär från en sida som visades före 1.25.2, t.ex. ur cachen):
+			// reskoden läses från sidan som formuläret skickades från.
+			return '' !== $code ? $code : self::tripcode_from_post( self::current_post_id() );
 		}
 		// Vid visning: kortkodens attribut.
 		if ( class_exists( 'WPCF7_ContactForm' ) ) {
@@ -684,9 +688,105 @@ final class CV_Bokningsval {
 				if ( $code ) {
 					return self::normalize_code( $code );
 				}
+				// WPML Multilingual for CF7 visar översättningen (t.ex. 36510 på norska) utan
+				// kortkodens attribut, så shortcode_attr() är tom på alla språk utom svenska
+				// (Pär, 2026-12-20). Reskoden läses då från sidans kortkod i stället.
+				if ( self::is_booking_form( $form ) ) {
+					return self::tripcode_from_post( self::current_post_id() );
+				}
 			}
 		}
 		return '';
+	}
+
+	/** Formulär med det dolda fältet tripcode (bokningsformuläret och dess översättningar). */
+	private static function is_booking_form( $form ) {
+		if ( ! is_object( $form ) || ! method_exists( $form, 'prop' ) ) {
+			return true;
+		}
+		return false !== strpos( (string) $form->prop( 'form' ), 'tripcode' );
+	}
+
+	/**
+	 * Reskoden i sidans kortkod [contact-form-7 … tripcode="…"]. Finns ingen där
+	 * (t.ex. en översatt sida utan kortkod) läses den svenska originalsidan via WPML.
+	 * Ingen sida (som när CF7 bygger valideringsschemat via REST) ger tom reskod.
+	 */
+	public static function tripcode_from_post( $post_id ) {
+		static $cache = array();
+		$post_id = (int) $post_id;
+		if ( $post_id <= 0 ) {
+			return '';
+		}
+		if ( isset( $cache[ $post_id ] ) ) {
+			return $cache[ $post_id ];
+		}
+		$code = self::first_form_code( $post_id );
+		if ( '' === $code ) {
+			$type = function_exists( 'get_post_type' ) ? get_post_type( $post_id ) : '';
+			$lang = apply_filters( 'wpml_default_language', 'sv' );
+			$orig = (int) apply_filters( 'wpml_object_id', $post_id, $type ? $type : 'page', true, $lang ? $lang : 'sv' );
+			if ( $orig > 0 && $orig !== $post_id ) {
+				$code = self::first_form_code( $orig );
+			}
+		}
+		$cache[ $post_id ] = $code;
+		return $code;
+	}
+
+	/** Första reskoden i en CF7-kortkod på sidan (även i Avadas base64-kodade kodblock). */
+	private static function first_form_code( $post_id ) {
+		$content = function_exists( 'get_post_field' ) ? (string) get_post_field( 'post_content', $post_id ) : '';
+		if ( '' === $content ) {
+			return '';
+		}
+		$hay = self::content_haystack( $content );
+		if ( preg_match_all( '/\[contact-form-7\b[^\[\]]*?tripcode[^\[]*?\]/s', $hay, $m ) ) {
+			foreach ( $m[0] as $shortcode ) {
+				$codes = self::extract_codes( $shortcode );
+				if ( $codes ) {
+					return $codes[0];
+				}
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Det dolda fältet tripcode får reskoden från sidan när kortkodens attribut saknas
+	 * (översatta formulär via WPML), så att den följer med i inskicket och mailen.
+	 */
+	private static function fill_tripcode_tag( $tag ) {
+		if ( isset( $_POST['_wpcf7'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return $tag;
+		}
+		if ( class_exists( 'WPCF7_ContactForm' ) ) {
+			$form = WPCF7_ContactForm::get_current();
+			if ( $form && $form->shortcode_attr( 'tripcode' ) ) {
+				return $tag; // Svenska: kortkodens attribut fungerar som förut.
+			}
+		}
+		$code = self::current_tripcode();
+		if ( '' === $code ) {
+			return $tag;
+		}
+		$options = array_values( array_filter( (array) self::tag_get( $tag, 'options' ), function ( $o ) {
+			return 0 !== strpos( (string) $o, 'default:' );
+		} ) );
+		$tag = self::tag_set( $tag, 'options', $options );
+		$tag = self::tag_set( $tag, 'raw_values', array( $code ) );
+		return self::tag_set( $tag, 'values', array( $code ) );
+	}
+
+	/** Vid inskick med tomt tripcode-fält: reskoden från sidan i mailet och Flamingo. */
+	public static function fill_posted_tripcode( $posted ) {
+		if ( is_array( $posted ) && array_key_exists( 'tripcode', $posted ) && '' === trim( (string) $posted['tripcode'] ) ) {
+			$code = self::current_tripcode();
+			if ( '' !== $code ) {
+				$posted['tripcode'] = $code;
+			}
+		}
+		return $posted;
 	}
 
 	/** Sidan som formuläret ligger på (används för att gissa typ). */
@@ -726,6 +826,9 @@ final class CV_Bokningsval {
 		$is_ins    = in_array( $name, array( 'cykelforsakring', 'assistansforsakring' ), true );
 		$is_room   = 'rumskategori' === $name;
 		$is_date   = 'datum' === $name && 'date' === rtrim( (string) self::tag_get( $tag, 'basetype' ), '*' );
+		if ( 'tripcode' === $name && 'hidden' === self::tag_get( $tag, 'basetype' ) ) {
+			return self::fill_tripcode_tag( $tag );
+		}
 		if ( ! $is_bike && ! $is_helmet && ! $is_height && ! $is_ins && ! $is_room && ! $is_date ) {
 			return $tag;
 		}

@@ -135,6 +135,8 @@ Tillägget varnar också om översättningens **Mail (2)** saknar taggar som ori
 
 Utseendet (CF7 Skins) väljs per formulär och följer inte med till översättningen. Välj samma stil på varje språk; tillägget varnar när stilen skiljer sig.
 
+**Reskoden på översatta sidor** (sedan 1.25.2): WPML visar det översatta formuläret utan kortkodens `tripcode`. Tillägget läser därför reskoden från sidans kortkod, och om sidan saknar en sådan från den svenska originalsidan. Före 1.25.2 visades alla alternativ på alla språk utom svenska, och mailen fick råa `[cvb-…]`-taggar och värden på kundens språk. Töm cachen efter uppdateringen.
+
 **Mailet till oss är alltid på svenska**, även värdena. Väljer kunden t.ex. "Sähköpyörä" i det finska formuläret står det "Elcykel" i mailet till oss, eftersom alternativen räknas efter plats i listan. Bekräftelsen till kunden behåller kundens språk.
 
 ---
