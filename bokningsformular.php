@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.23.3
+ * Version: 1.24.0
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -633,7 +633,7 @@ final class CV_Bokningsval {
 		return $out;
 	}
 
-	/** Felmeddelandet på formulärets språk (_wpcf7_locale): svenska, norska, danska, finska, isländska, annars engelska. */
+	/** Felmeddelandet på formulärets språk (_wpcf7_locale): svenska, norska, danska, finska, isländska, tyska, spanska, katalanska, annars engelska. */
 	public static function message( $key ) {
 		$locale = isset( $_POST['_wpcf7_locale'] ) ? strtolower( (string) $_POST['_wpcf7_locale'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$lang   = 'en';
@@ -641,7 +641,7 @@ final class CV_Bokningsval {
 			$lang = 'sv';
 		} elseif ( preg_match( '/^(nb|nn|no)/', $locale ) ) {
 			$lang = 'no';
-		} elseif ( preg_match( '/^(da|fi|is)/', $locale, $l ) ) {
+		} elseif ( preg_match( '/^(da|fi|is|de|es|ca)/', $locale, $l ) ) {
 			$lang = $l[1];
 		}
 		$texts  = array(
@@ -651,6 +651,9 @@ final class CV_Bokningsval {
 				'da' => 'Kontrollér e-mailadressen. Domænet efter @ kan ikke modtage e-mails.',
 				'fi' => 'Tarkista sähköpostiosoite. @-merkin jälkeinen verkkotunnus ei voi vastaanottaa sähköpostia.',
 				'is' => 'Athugaðu netfangið. Lénið á eftir @ getur ekki tekið við tölvupósti.',
+				'de' => 'Bitte prüfen Sie die E-Mail-Adresse. Die Domain nach dem @ kann keine E-Mails empfangen.',
+				'es' => 'Compruebe la dirección de correo electrónico. El dominio después de la @ no puede recibir correos.',
+				'ca' => "Comprovi l'adreça de correu electrònic. El domini després de l'@ no pot rebre correus.",
 				'en' => 'Please check the email address. The domain after @ cannot receive email.',
 			),
 			'postcode' => array(
@@ -659,6 +662,9 @@ final class CV_Bokningsval {
 				'da' => 'Kontrollér postnummeret.',
 				'fi' => 'Tarkista postinumero.',
 				'is' => 'Athugaðu póstnúmerið.',
+				'de' => 'Bitte prüfen Sie die Postleitzahl.',
+				'es' => 'Compruebe el código postal.',
+				'ca' => 'Comprovi el codi postal.',
 				'en' => 'Please check the postal code.',
 			),
 		);
@@ -937,6 +943,9 @@ final class CV_Bokningsval {
 				'da' => 'Sender din booking …',
 				'fi' => 'Varaustasi lähetetään …',
 				'is' => 'Bókunin er send …',
+				'de' => 'Ihre Buchung wird gesendet …',
+				'es' => 'Enviando su reserva …',
+				'ca' => 'Enviant la seva reserva …',
 				'en' => 'Sending your booking …',
 			),
 			JSON_UNESCAPED_UNICODE
@@ -948,6 +957,9 @@ final class CV_Bokningsval {
 				'da' => 'Vi fik intet svar og ved ikke, om bookingen kom frem. Kontakt os på ' . self::CONTACT_EMAIL . ', så undersøger vi det, før du prøver igen.',
 				'fi' => 'Emme saaneet vastausta emmekä tiedä, menikö varaus perille. Ota yhteyttä osoitteeseen ' . self::CONTACT_EMAIL . ', niin tarkistamme asian, ennen kuin yrität uudelleen.',
 				'is' => 'Við fengum ekkert svar og vitum ekki hvort bókunin barst. Hafðu samband við okkur á ' . self::CONTACT_EMAIL . ' og við athugum málið áður en þú reynir aftur.',
+				'de' => 'Wir haben keine Antwort erhalten und wissen nicht, ob Ihre Buchung angekommen ist. Bitte kontaktieren Sie uns unter ' . self::CONTACT_EMAIL . ', damit wir es prüfen können, bevor Sie es erneut versuchen.',
+				'es' => 'No hemos recibido respuesta y no sabemos si su reserva ha llegado. Póngase en contacto con nosotros en ' . self::CONTACT_EMAIL . ' para que lo comprobemos antes de volver a intentarlo.',
+				'ca' => "No hem rebut resposta i no sabem si la seva reserva ha arribat. Posi's en contacte amb nosaltres a " . self::CONTACT_EMAIL . ' perquè ho comprovem abans de tornar-ho a provar.',
 				'en' => 'We received no response and do not know whether your booking arrived. Please contact us at ' . self::CONTACT_EMAIL . ' so we can check before you try again.',
 			),
 			JSON_UNESCAPED_UNICODE

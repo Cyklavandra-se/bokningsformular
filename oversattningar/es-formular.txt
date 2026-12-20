@@ -1,0 +1,175 @@
+<h3>Reserva</h3>
+<p>Al completar el formulario de abajo, realiza una reserva. Por eso, antes de continuar, es importante que haya leído cómo reservamos nuestros viajes autoguiados; encontrará esa información aquí: <a href="https://cyklavandra.se/information/bokningsprocess/" target="_blank">Reserva de viajes autoguiados</a>.</p>
+&nbsp;
+<p>La reserva es vinculante si hay plazas disponibles, y un posible cambio de fecha posterior solo se realiza en caso de urgencia y con un recargo. Si no hay plazas, intentaremos encontrarle una alternativa.</p>
+&nbsp;<br>
+[dynamichidden your-subject "CF7_get_post_var key='title'"]
+
+<label> Nombre (viajero principal)
+    [text* mc4wp-FNAME autocomplete:given-name] </label>
+
+<label> Apellidos (viajero principal)
+    [text* mc4wp-LNAME autocomplete:family-name] </label>
+
+<label> Correo electrónico
+    [email* your-email autocomplete:email] </label>
+
+<label> Dirección
+    [text* hemadress autocomplete:street-address] </label>
+
+<label> Código postal
+    [text* postnummer autocomplete:postal-code] </label>
+
+<label> Localidad
+    [text* ort autocomplete:address-level2] </label>
+
+<label> Teléfono
+    [tel* telefon autocomplete:tel] </label>
+
+<label> Fecha de llegada (día 1 del programa)
+    [date* datum min:today+7days] </label>
+
+<div class="cvb-rum"><label> Categoría de alojamiento
+[select* rumskategori include_blank "Estándar" "Superior" "Vistas al mar" "Categoría A" "Categoría B" "Encanto" "Premium" "Nivel A" "Nivel B"]</label></div>
+
+<div class="cvb-stold"><label> Seguro contra robo de la bicicleta de alquiler (recomendado):
+[select* cykelforsakring include_blank "Sí" "No"]</label></div>
+
+<div class="cvb-assistans"><label> Seguro de asistencia
+[select* assistansforsakring include_blank "Sí" "No"]</label></div>
+
+<label> Código de descuento/Tarjeta regalo
+    [text rabattkod] </label>
+
+<label> Otra información (distribución de habitaciones, dieta especial, alergias, etc.)
+    [textarea ovrig-info] </label>
+<hr>
+<label> Número de viajeros
+    [select* antal include_blank "1" "2" "3" "4" "5" "6" "7" "8+"] </label>
+
+
+<p>&nbsp;</p>
+
+<strong>Viajero 1 (viajero principal)</strong>
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-1 min:100 max:220] </label><label> Bicicleta [select* cykel-1 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-1 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+
+[group resenar-2]
+<p class="faktura-hjalp">¿Viajan en varios grupos y cada uno quiere su propia factura? Introduzcan a los viajeros grupo por grupo y elijan «Factura separada» para la primera persona de cada grupo que deba recibir factura. Los viajeros que vienen a continuación irán en la misma factura.</p>
+<strong>Viajero 2</strong>
+<div class="resenar-rad"><label> Nombre y apellidos [text* namn-2] </label></div>
+<div class="faktura-val-rad">[radio faktura-2 use_label_element default:1 "Sin factura propia" "Factura separada"]</div>
+[group fakturaadress-2]
+<div class="resenar-rad faktura-rad">
+<label class="fa-gata"> Dirección [text* gatuadress-2 autocomplete:off] </label>
+<label class="fa-postnr"> Código postal [text* postnummer-2 autocomplete:off] </label>
+<label class="fa-ort"> Localidad [text* ort-2 autocomplete:off] </label>
+<label class="fa-epost"> Correo electrónico para la factura [email epost-2 autocomplete:off] </label>
+</div>
+[/group]
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-2 min:100 max:220] </label><label> Bicicleta [select* cykel-2 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-2 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+[/group]
+
+[group resenar-3]
+<strong>Viajero 3</strong>
+<div class="resenar-rad"><label> Nombre y apellidos [text* namn-3] </label></div>
+<div class="faktura-val-rad">[radio faktura-3 use_label_element default:1 "Sin factura propia" "Factura separada"]</div>
+[group fakturaadress-3]
+<div class="resenar-rad faktura-rad">
+<label class="fa-gata"> Dirección [text* gatuadress-3 autocomplete:off] </label>
+<label class="fa-postnr"> Código postal [text* postnummer-3 autocomplete:off] </label>
+<label class="fa-ort"> Localidad [text* ort-3 autocomplete:off] </label>
+<label class="fa-epost"> Correo electrónico para la factura [email epost-3 autocomplete:off] </label>
+</div>
+[/group]
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-3 min:100 max:220] </label><label> Bicicleta [select* cykel-3 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-3 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+[/group]
+
+[group resenar-4]
+<strong>Viajero 4</strong>
+<div class="resenar-rad"><label> Nombre y apellidos [text* namn-4] </label></div>
+<div class="faktura-val-rad">[radio faktura-4 use_label_element default:1 "Sin factura propia" "Factura separada"]</div>
+[group fakturaadress-4]
+<div class="resenar-rad faktura-rad">
+<label class="fa-gata"> Dirección [text* gatuadress-4 autocomplete:off] </label>
+<label class="fa-postnr"> Código postal [text* postnummer-4 autocomplete:off] </label>
+<label class="fa-ort"> Localidad [text* ort-4 autocomplete:off] </label>
+<label class="fa-epost"> Correo electrónico para la factura [email epost-4 autocomplete:off] </label>
+</div>
+[/group]
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-4 min:100 max:220] </label><label> Bicicleta [select* cykel-4 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-4 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+[/group]
+
+[group resenar-5]
+<strong>Viajero 5</strong>
+<div class="resenar-rad"><label> Nombre y apellidos [text* namn-5] </label></div>
+<div class="faktura-val-rad">[radio faktura-5 use_label_element default:1 "Sin factura propia" "Factura separada"]</div>
+[group fakturaadress-5]
+<div class="resenar-rad faktura-rad">
+<label class="fa-gata"> Dirección [text* gatuadress-5 autocomplete:off] </label>
+<label class="fa-postnr"> Código postal [text* postnummer-5 autocomplete:off] </label>
+<label class="fa-ort"> Localidad [text* ort-5 autocomplete:off] </label>
+<label class="fa-epost"> Correo electrónico para la factura [email epost-5 autocomplete:off] </label>
+</div>
+[/group]
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-5 min:100 max:220] </label><label> Bicicleta [select* cykel-5 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-5 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+[/group]
+
+[group resenar-6]
+<strong>Viajero 6</strong>
+<div class="resenar-rad"><label> Nombre y apellidos [text* namn-6] </label></div>
+<div class="faktura-val-rad">[radio faktura-6 use_label_element default:1 "Sin factura propia" "Factura separada"]</div>
+[group fakturaadress-6]
+<div class="resenar-rad faktura-rad">
+<label class="fa-gata"> Dirección [text* gatuadress-6 autocomplete:off] </label>
+<label class="fa-postnr"> Código postal [text* postnummer-6 autocomplete:off] </label>
+<label class="fa-ort"> Localidad [text* ort-6 autocomplete:off] </label>
+<label class="fa-epost"> Correo electrónico para la factura [email epost-6 autocomplete:off] </label>
+</div>
+[/group]
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-6 min:100 max:220] </label><label> Bicicleta [select* cykel-6 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-6 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+[/group]
+
+[group resenar-7]
+<strong>Viajero 7</strong>
+<div class="resenar-rad"><label> Nombre y apellidos [text* namn-7] </label></div>
+<div class="faktura-val-rad">[radio faktura-7 use_label_element default:1 "Sin factura propia" "Factura separada"]</div>
+[group fakturaadress-7]
+<div class="resenar-rad faktura-rad">
+<label class="fa-gata"> Dirección [text* gatuadress-7 autocomplete:off] </label>
+<label class="fa-postnr"> Código postal [text* postnummer-7 autocomplete:off] </label>
+<label class="fa-ort"> Localidad [text* ort-7 autocomplete:off] </label>
+<label class="fa-epost"> Correo electrónico para la factura [email epost-7 autocomplete:off] </label>
+</div>
+[/group]
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-7 min:100 max:220] </label><label> Bicicleta [select* cykel-7 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-7 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+[/group]
+
+[group resenar-8]
+<strong>Viajero 8</strong>
+<div class="resenar-rad"><label> Nombre y apellidos [text* namn-8] </label></div>
+<div class="faktura-val-rad">[radio faktura-8 use_label_element default:1 "Sin factura propia" "Factura separada"]</div>
+[group fakturaadress-8]
+<div class="resenar-rad faktura-rad">
+<label class="fa-gata"> Dirección [text* gatuadress-8 autocomplete:off] </label>
+<label class="fa-postnr"> Código postal [text* postnummer-8 autocomplete:off] </label>
+<label class="fa-ort"> Localidad [text* ort-8 autocomplete:off] </label>
+<label class="fa-epost"> Correo electrónico para la factura [email epost-8 autocomplete:off] </label>
+</div>
+[/group]
+<div class="resenar-rad cvb-cykel"><label> Altura (cm) [number* langd-8 min:100 max:220] </label><label> Bicicleta [select* cykel-8 include_blank "Bicicleta normal" "Bicicleta eléctrica" "Bicicleta deportiva" "Traigo la mía" "Bicicleta gravel" "Bicicleta infantil"] </label><label> Casco [select* hjalm-8 include_blank "Alquilar casco" "Traigo el mío" "Casco (gratis)"] </label></div>
+<em>¿Son más de 8? Indiquen los nombres de los demás viajeros en Otra información y, en los viajes en bicicleta, también la altura, la bicicleta y el casco.</em>
+[/group]
+
+<p>&nbsp;</p>
+
+[honeypot cyklavandra-sverige timecheck_enabled:true]
+
+[acceptance villkor] He leído y acepto las <a href="https://cyklavandra.se/information/bokningsprocess/" target="_blank">condiciones de reserva</a> y entiendo que la reserva es vinculante. [/acceptance]
+<br>
+[acceptance gdpr-samtycke] Acepto que guarden mis datos para gestionar la reserva. [/acceptance]
+<br>
+[mc4wp_checkbox "&nbsp;Deseo recibir su boletín."]
+<p>&nbsp;</p>
+[submit "RESERVAR VIAJE"]
+
+[hidden tripcode default:shortcode_attr]

@@ -114,7 +114,7 @@ unset( $GLOBALS['cf7_posts'][36488]['cf7s_style'] );
 ok( array() === CV_Bokningsval::compare_skin( 36488, 40002 ), 'originalet utan stil: ingen varning' );
 
 echo "\n--- Felmeddelanden ---\n";
-foreach ( array( 'sv_SE' => 'Kontrollera e-post', 'nb_NO' => 'Kontroller e-post', 'da_DK' => 'Kontrollér e-mail', 'fi' => 'Tarkista sähköposti', 'fi_FI' => 'Tarkista sähköposti', 'is_IS' => 'Athugaðu netfangið', 'is' => 'Athugaðu netfangið', 'en_US' => 'Please check the email', 'de_DE' => 'Please check the email' ) as $loc => $start ) {
+foreach ( array( 'sv_SE' => 'Kontrollera e-post', 'nb_NO' => 'Kontroller e-post', 'da_DK' => 'Kontrollér e-mail', 'fi' => 'Tarkista sähköposti', 'fi_FI' => 'Tarkista sähköposti', 'is_IS' => 'Athugaðu netfangið', 'is' => 'Athugaðu netfangið', 'de_DE' => 'Bitte prüfen Sie die E-Mail', 'es_ES' => 'Compruebe la dirección', 'ca' => "Comprovi l'adreça", 'en_US' => 'Please check the email', 'fr_FR' => 'Please check the email' ) as $loc => $start ) {
 	$_POST = array( '_wpcf7_locale' => $loc );
 	ok( 0 === strpos( CV_Bokningsval::message( 'email' ), $start ), "e-post, $loc" );
 }
@@ -195,6 +195,7 @@ if ( ! function_exists( 'wp_json_encode' ) ) {
 $js = CV_Bokningsval::form_js();
 ok( false !== strpos( $js, 'wpcf7beforesubmit' ) && false !== strpos( $js, 'wpcf7submit' ), 'skriptet lyssnar på CF7:s händelser' );
 ok( false !== strpos( $js, 'Sender din booking' ) && false !== strpos( $js, 'Bókunin er send' ), 'texter på alla språk' );
+ok( false !== strpos( $js, 'Ihre Buchung wird gesendet' ) && false !== strpos( $js, 'Enviando su reserva' ) && false !== strpos( $js, 'Enviant la seva reserva' ), 'texter på tyska, spanska och katalanska' );
 ok( false === strpbrk( $js, '<&' ), 'skriptet innehåller inte < eller &' );
 ok( false !== strpos( $js, 'Vi fick inget svar' ) && false !== strpos( $js, 'We received no response' ), 'text vid uteblivet svar' );
 ok( false !== strpos( $js, 'info@cyklavandra.se' ), 'texten har vår e-postadress' );

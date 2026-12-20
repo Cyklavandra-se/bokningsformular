@@ -1,0 +1,77 @@
+Sender's message was sent successfully
+Gracias, su solicitud de reserva se ha enviado. Le responderemos lo antes posible.
+
+Sender's message failed to send
+Se ha producido un error al enviar su solicitud de reserva. Escríbanos a: info@cyklavandra.se
+
+Validation errors occurred
+Uno o más campos contienen un error. Revíselos e inténtelo de nuevo.
+
+Submission was referred to as spam
+Se ha producido un error al enviar su mensaje. Inténtelo de nuevo más tarde.
+
+There are terms that the sender must accept
+Debe aceptar las condiciones antes de enviar su mensaje.
+
+There is a field that the sender must fill in
+Este campo es obligatorio.
+
+There is a field with input that is longer than the maximum allowed length
+El texto del campo es demasiado largo.
+
+There is a field with input that is shorter than the minimum allowed length
+El texto del campo es demasiado corto.
+
+There is a field with an invalid email address
+Introduzca una dirección de correo electrónico válida.
+
+There is a field with an invalid phone number
+Introduzca un número de teléfono válido.
+
+There is a field with an invalid number
+Introduzca un número válido.
+
+There is a field with an invalid date
+Introduzca una fecha válida.
+
+Uploading a file fails for any reason
+Se ha producido un error desconocido al subir el archivo.
+
+Uploaded file is not allowed for file type
+No está permitido subir archivos de este tipo.
+
+Uploaded file is too large
+El archivo es demasiado grande.
+
+Uploading a file fails for PHP error
+Se ha producido un error al subir el archivo.
+
+Email address that the sender entered is invalid
+La dirección de correo electrónico no es válida: probablemente falta un punto.
+
+URL that the sender entered is invalid
+La URL no es válida.
+
+Telephone number that the sender entered is invalid
+El número de teléfono no es válido.
+
+Date format that the sender entered is invalid
+El formato de la fecha es incorrecto.
+
+Date is earlier than minimum limit
+La fecha de llegada debe ser como mínimo dentro de 7 días.
+
+Date is later than maximum limit
+La fecha es posterior a la última fecha permitida.
+
+Number format that the sender entered is invalid
+El formato del número no es válido.
+
+Number is smaller than minimum limit
+Introduzca una altura entre 100 y 220 cm.
+
+Number is larger than maximum limit
+Introduzca una altura entre 100 y 220 cm.
+
+Sender does not enter the correct answer to the quiz
+La respuesta al cuestionario es incorrecta.

@@ -1,0 +1,42 @@
+Ämne (Subject):
+BUCHUNG [_post_title]
+
+Meddelande (Message body):
+Hallo [mc4wp-FNAME],
+
+dies ist eine automatische Bestätigung, dass wir Ihre Buchung von [_post_title] erhalten haben.
+Wir prüfen jetzt die Verfügbarkeit und melden uns so bald wie möglich mit einer Bestätigung.
+
+Ihre Angaben:
+
+Name: [mc4wp-FNAME] [mc4wp-LNAME]
+E-Mail-Adresse: [your-email]
+Telefon: [telefon]
+Adresse: [hemadress], [postnummer] [ort]
+Reise: [_post_url]
+Anreisedatum: [datum]
+Anzahl Reisende: [antal]
+[cvb-rum]Unterkunftskategorie: [rumskategori]
+[/cvb-rum]Rabattcode/Gutschein: [rabattkod]
+[cvb-stold]Diebstahlversicherung: [cykelforsakring]
+[/cvb-stold][cvb-assistans]Pannenhilfeversicherung: [assistansforsakring]
+[/cvb-assistans]
+Reisende:
+[mc4wp-FNAME] [mc4wp-LNAME][cvb-cykel], [langd-1] cm, [cykel-1], Helm: [hjalm-1][/cvb-cykel][resenar-2]
+[namn-2][cvb-cykel], [langd-2] cm, [cykel-2], Helm: [hjalm-2][/cvb-cykel][fakturaadress-2] (separate Rechnung: [gatuadress-2], [postnummer-2] [ort-2], [epost-2])[/fakturaadress-2][/resenar-2][resenar-3]
+[namn-3][cvb-cykel], [langd-3] cm, [cykel-3], Helm: [hjalm-3][/cvb-cykel][fakturaadress-3] (separate Rechnung: [gatuadress-3], [postnummer-3] [ort-3], [epost-3])[/fakturaadress-3][/resenar-3][resenar-4]
+[namn-4][cvb-cykel], [langd-4] cm, [cykel-4], Helm: [hjalm-4][/cvb-cykel][fakturaadress-4] (separate Rechnung: [gatuadress-4], [postnummer-4] [ort-4], [epost-4])[/fakturaadress-4][/resenar-4][resenar-5]
+[namn-5][cvb-cykel], [langd-5] cm, [cykel-5], Helm: [hjalm-5][/cvb-cykel][fakturaadress-5] (separate Rechnung: [gatuadress-5], [postnummer-5] [ort-5], [epost-5])[/fakturaadress-5][/resenar-5][resenar-6]
+[namn-6][cvb-cykel], [langd-6] cm, [cykel-6], Helm: [hjalm-6][/cvb-cykel][fakturaadress-6] (separate Rechnung: [gatuadress-6], [postnummer-6] [ort-6], [epost-6])[/fakturaadress-6][/resenar-6][resenar-7]
+[namn-7][cvb-cykel], [langd-7] cm, [cykel-7], Helm: [hjalm-7][/cvb-cykel][fakturaadress-7] (separate Rechnung: [gatuadress-7], [postnummer-7] [ort-7], [epost-7])[/fakturaadress-7][/resenar-7][resenar-8]
+[namn-8][cvb-cykel], [langd-8] cm, [cykel-8], Helm: [hjalm-8][/cvb-cykel][fakturaadress-8] (separate Rechnung: [gatuadress-8], [postnummer-8] [ort-8], [epost-8])[/fakturaadress-8][/resenar-8]
+
+Weitere Informationen:
+[ovrig-info]
+
+[cvb-hjalm-nej]Bitte beachten Sie, dass der Anbieter keine Helme vermietet und Sie diese selbst mitbringen müssen.
+
+[/cvb-hjalm-nej]Die Buchung ist verbindlich, sofern Plätze verfügbar sind. Sind am gewünschten Datum keine Plätze frei, melden wir uns mit alternativen Vorschlägen.
+
+Mit freundlichen Grüßen
+Cykla & Vandra

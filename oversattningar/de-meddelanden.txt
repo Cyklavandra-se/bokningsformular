@@ -1,0 +1,77 @@
+Sender's message was sent successfully
+Vielen Dank, Ihre Buchungsanfrage wurde gesendet. Wir melden uns so bald wie möglich.
+
+Sender's message failed to send
+Beim Senden Ihrer Buchungsanfrage ist ein Fehler aufgetreten. Bitte schreiben Sie uns an: info@cyklavandra.se
+
+Validation errors occurred
+Ein oder mehrere Felder enthalten einen Fehler. Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.
+
+Submission was referred to as spam
+Beim Senden Ihrer Nachricht ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut.
+
+There are terms that the sender must accept
+Sie müssen die Bedingungen akzeptieren, bevor Sie Ihre Nachricht senden.
+
+There is a field that the sender must fill in
+Dieses Feld ist ein Pflichtfeld.
+
+There is a field with input that is longer than the maximum allowed length
+Die Eingabe ist zu lang.
+
+There is a field with input that is shorter than the minimum allowed length
+Die Eingabe ist zu kurz.
+
+There is a field with an invalid email address
+Bitte geben Sie eine gültige E-Mail-Adresse ein.
+
+There is a field with an invalid phone number
+Bitte geben Sie eine gültige Telefonnummer ein.
+
+There is a field with an invalid number
+Bitte geben Sie eine gültige Zahl ein.
+
+There is a field with an invalid date
+Bitte geben Sie ein gültiges Datum ein.
+
+Uploading a file fails for any reason
+Beim Hochladen der Datei ist ein unbekannter Fehler aufgetreten.
+
+Uploaded file is not allowed for file type
+Dateien dieses Typs dürfen nicht hochgeladen werden.
+
+Uploaded file is too large
+Die Datei ist zu groß.
+
+Uploading a file fails for PHP error
+Beim Hochladen der Datei ist ein Fehler aufgetreten.
+
+Email address that the sender entered is invalid
+Die E-Mail-Adresse ist ungültig – wahrscheinlich fehlt ein Punkt.
+
+URL that the sender entered is invalid
+Die URL ist ungültig.
+
+Telephone number that the sender entered is invalid
+Die Telefonnummer ist ungültig.
+
+Date format that the sender entered is invalid
+Das Datumsformat ist falsch.
+
+Date is earlier than minimum limit
+Das Anreisedatum muss mindestens 7 Tage in der Zukunft liegen.
+
+Date is later than maximum limit
+Das Datum liegt nach dem spätesten zulässigen Datum.
+
+Number format that the sender entered is invalid
+Das Zahlenformat ist ungültig.
+
+Number is smaller than minimum limit
+Bitte geben Sie eine Körpergröße zwischen 100 und 220 cm ein.
+
+Number is larger than maximum limit
+Bitte geben Sie eine Körpergröße zwischen 100 und 220 cm ein.
+
+Sender does not enter the correct answer to the quiz
+Die Antwort auf die Quizfrage ist falsch.

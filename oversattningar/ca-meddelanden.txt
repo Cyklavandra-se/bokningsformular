@@ -1,0 +1,77 @@
+Sender's message was sent successfully
+Gràcies, la seva sol·licitud de reserva s'ha enviat. Li respondrem tan aviat com sigui possible.
+
+Sender's message failed to send
+S'ha produït un error en enviar la seva sol·licitud de reserva. Escrigui'ns a: info@cyklavandra.se
+
+Validation errors occurred
+Un o més camps contenen un error. Revisi les dades i torni-ho a provar.
+
+Submission was referred to as spam
+S'ha produït un error en enviar el seu missatge. Torni-ho a provar més tard.
+
+There are terms that the sender must accept
+Cal que accepti les condicions abans d'enviar el missatge.
+
+There is a field that the sender must fill in
+Aquest camp és obligatori.
+
+There is a field with input that is longer than the maximum allowed length
+El text del camp és massa llarg.
+
+There is a field with input that is shorter than the minimum allowed length
+El text del camp és massa curt.
+
+There is a field with an invalid email address
+Introdueixi una adreça de correu electrònic vàlida.
+
+There is a field with an invalid phone number
+Introdueixi un número de telèfon vàlid.
+
+There is a field with an invalid number
+Introdueixi un número vàlid.
+
+There is a field with an invalid date
+Introdueixi una data vàlida.
+
+Uploading a file fails for any reason
+S'ha produït un error desconegut en pujar el fitxer.
+
+Uploaded file is not allowed for file type
+No es permet pujar fitxers d'aquest tipus.
+
+Uploaded file is too large
+El fitxer és massa gran.
+
+Uploading a file fails for PHP error
+S'ha produït un error en pujar el fitxer.
+
+Email address that the sender entered is invalid
+L'adreça de correu electrònic no és vàlida: probablement hi falta un punt.
+
+URL that the sender entered is invalid
+L'URL no és vàlid.
+
+Telephone number that the sender entered is invalid
+El número de telèfon no és vàlid.
+
+Date format that the sender entered is invalid
+El format de la data és incorrecte.
+
+Date is earlier than minimum limit
+La data d'arribada ha de ser com a mínim d'aquí a 7 dies.
+
+Date is later than maximum limit
+La data és posterior a la data màxima permesa.
+
+Number format that the sender entered is invalid
+El format del número no és vàlid.
+
+Number is smaller than minimum limit
+Introdueixi una alçada entre 100 i 220 cm.
+
+Number is larger than maximum limit
+Introdueixi una alçada entre 100 i 220 cm.
+
+Sender does not enter the correct answer to the quiz
+La resposta al qüestionari és incorrecta.

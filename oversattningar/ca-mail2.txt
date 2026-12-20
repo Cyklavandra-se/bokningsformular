@@ -1,0 +1,42 @@
+Ämne (Subject):
+RESERVA [_post_title]
+
+Meddelande (Message body):
+Hola, [mc4wp-FNAME]:
+
+Aquesta és una confirmació automàtica que hem rebut la seva reserva de [_post_title].
+Ara comprovem la disponibilitat i li respondrem amb una confirmació tan aviat com sigui possible.
+
+Les seves dades:
+
+Nom: [mc4wp-FNAME] [mc4wp-LNAME]
+Correu electrònic: [your-email]
+Telèfon: [telefon]
+Adreça: [hemadress], [postnummer] [ort]
+Viatge: [_post_url]
+Data d'arribada: [datum]
+Nombre de viatgers: [antal]
+[cvb-rum]Categoria d'allotjament: [rumskategori]
+[/cvb-rum]Codi de descompte/Targeta regal: [rabattkod]
+[cvb-stold]Assegurança contra robatori: [cykelforsakring]
+[/cvb-stold][cvb-assistans]Assegurança d'assistència: [assistansforsakring]
+[/cvb-assistans]
+Viatgers:
+[mc4wp-FNAME] [mc4wp-LNAME][cvb-cykel], [langd-1] cm, [cykel-1], casc: [hjalm-1][/cvb-cykel][resenar-2]
+[namn-2][cvb-cykel], [langd-2] cm, [cykel-2], casc: [hjalm-2][/cvb-cykel][fakturaadress-2] (factura separada: [gatuadress-2], [postnummer-2] [ort-2], [epost-2])[/fakturaadress-2][/resenar-2][resenar-3]
+[namn-3][cvb-cykel], [langd-3] cm, [cykel-3], casc: [hjalm-3][/cvb-cykel][fakturaadress-3] (factura separada: [gatuadress-3], [postnummer-3] [ort-3], [epost-3])[/fakturaadress-3][/resenar-3][resenar-4]
+[namn-4][cvb-cykel], [langd-4] cm, [cykel-4], casc: [hjalm-4][/cvb-cykel][fakturaadress-4] (factura separada: [gatuadress-4], [postnummer-4] [ort-4], [epost-4])[/fakturaadress-4][/resenar-4][resenar-5]
+[namn-5][cvb-cykel], [langd-5] cm, [cykel-5], casc: [hjalm-5][/cvb-cykel][fakturaadress-5] (factura separada: [gatuadress-5], [postnummer-5] [ort-5], [epost-5])[/fakturaadress-5][/resenar-5][resenar-6]
+[namn-6][cvb-cykel], [langd-6] cm, [cykel-6], casc: [hjalm-6][/cvb-cykel][fakturaadress-6] (factura separada: [gatuadress-6], [postnummer-6] [ort-6], [epost-6])[/fakturaadress-6][/resenar-6][resenar-7]
+[namn-7][cvb-cykel], [langd-7] cm, [cykel-7], casc: [hjalm-7][/cvb-cykel][fakturaadress-7] (factura separada: [gatuadress-7], [postnummer-7] [ort-7], [epost-7])[/fakturaadress-7][/resenar-7][resenar-8]
+[namn-8][cvb-cykel], [langd-8] cm, [cykel-8], casc: [hjalm-8][/cvb-cykel][fakturaadress-8] (factura separada: [gatuadress-8], [postnummer-8] [ort-8], [epost-8])[/fakturaadress-8][/resenar-8]
+
+Altra informació:
+[ovrig-info]
+
+[cvb-hjalm-nej]Tingui en compte que el proveïdor no lloga cascos i que caldrà que portin els seus.
+
+[/cvb-hjalm-nej]La reserva és vinculant si hi ha places disponibles. Si no hi ha places en la data sol·licitada, ens posarem en contacte amb vostè amb propostes alternatives.
+
+Salutacions cordials
+Cykla & Vandra
