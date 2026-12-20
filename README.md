@@ -89,6 +89,8 @@ Kommer inget svar från sajten (efter 60 sekunder, eller direkt om servern svara
 
 ### Kontroller när kunden bokar
 
+Ankomstdatum måste ligga minst **14 dagar** fram (sedan 1.25.0). Tillägget sätter gränsen själv, i datumväljaren och vid inskick, oavsett vad som står i formuläret. Antalet dagar står i `MIN_DAYS` i `bokningsformular.php`.
+
 När kunden klickar på BOKA RESA kontrollerar tillägget, utöver Contact Form 7:s vanliga kontroller, att e-postadressens domän kan ta emot e-post och att postnumret innehåller siffror. Det gäller även fakturaadresserna. Är något fel skickas ingenting, och kunden ser ett felmeddelande vid fältet (på formulärets språk) och kan rätta det. Det stoppar påhittade bokningar som spamskydden släpper igenom eftersom en människa fyllt i dem.
 
 ### Regler som sätts automatiskt
