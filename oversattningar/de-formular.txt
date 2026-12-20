@@ -1,5 +1,5 @@
 <h3>Buchung</h3>
-<p>Mit dem Ausfüllen des untenstehenden Formulars nehmen Sie eine Buchung vor. Bevor Sie fortfahren, ist es daher wichtig, dass Sie gelesen haben, wie wir unsere Reisen auf eigene Faust buchen – diese Informationen finden Sie hier: <a href="https://cyklavandra.se/information/bokningsprocess/" target="_blank">Buchung von Reisen auf eigene Faust</a>.</p>
+<p>Mit dem Ausfüllen des untenstehenden Formulars nehmen Sie eine Buchung vor. Bevor Sie fortfahren, ist es daher wichtig, dass Sie gelesen haben, wie wir unsere Reisen auf eigene Faust buchen – diese Informationen finden Sie hier: <a href="https://cyklavandra.se/de/information/buchung/" target="_blank">Buchung von Reisen auf eigene Faust</a>.</p>
 &nbsp;
 <p>Die Buchung ist verbindlich, sofern Plätze verfügbar sind. Eine spätere Änderung des Datums ist nur in Notfällen und gegen eine Gebühr möglich. Sind keine Plätze frei, versuchen wir, eine Alternative für Sie zu finden.</p>
 &nbsp;<br>
@@ -164,7 +164,7 @@
 
 [honeypot cyklavandra-sverige timecheck_enabled:true]
 
-[acceptance villkor] Ich habe die <a href="https://cyklavandra.se/information/bokningsprocess/" target="_blank">Buchungsbedingungen</a> gelesen, akzeptiere sie und bin mir bewusst, dass die Buchung verbindlich ist. [/acceptance]
+[acceptance villkor] Ich habe die <a href="https://cyklavandra.se/de/information/buchung/" target="_blank">Buchungsbedingungen</a> gelesen, akzeptiere sie und bin mir bewusst, dass die Buchung verbindlich ist. [/acceptance]
 <br>
 [acceptance gdpr-samtycke] Ich bin damit einverstanden, dass Sie meine Daten zur Bearbeitung der Buchung speichern. [/acceptance]
 <br>

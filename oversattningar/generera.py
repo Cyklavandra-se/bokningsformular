@@ -129,7 +129,7 @@ SPRAK = {}
 
 # Tyska: "Sie" (som svenskans "ni" i formuläret).
 SPRAK['de'] = dict(
-    url=None,
+    url='https://cyklavandra.se/de/information/buchung/',
     form=dict(
         h3='Buchung',
         intro1='Mit dem Ausfüllen des untenstehenden Formulars nehmen Sie eine Buchung vor. Bevor Sie fortfahren, ist es daher wichtig, dass Sie gelesen haben, wie wir unsere Reisen auf eigene Faust buchen – diese Informationen finden Sie hier: <a href="URL" target="_blank">Buchung von Reisen auf eigene Faust</a>.',
@@ -180,7 +180,7 @@ SPRAK['de'] = dict(
 
 # Spanska (Spanien): "usted"; "ustedes" där texten gäller hela sällskapet.
 SPRAK['es'] = dict(
-    url=None,
+    url='https://cyklavandra.se/es/informacion/reserva/',
     form=dict(
         h3='Reserva',
         intro1='Al completar el formulario de abajo, realiza una reserva. Por eso, antes de continuar, es importante que haya leído cómo reservamos nuestros viajes autoguiados; encontrará esa información aquí: <a href="URL" target="_blank">Reserva de viajes autoguiados</a>.',
@@ -232,7 +232,7 @@ SPRAK['es'] = dict(
 
 # Katalanska: "vostè"; "vostès" där texten gäller hela sällskapet.
 SPRAK['ca'] = dict(
-    url=None,
+    url='https://cyklavandra.se/ca/informacio/reserva/',
     form=dict(
         h3='Reserva',
         intro1='En emplenar el formulari de sota, fa una reserva. Per això, abans de continuar, és important que hagi llegit com reservem els nostres viatges autoguiats; trobarà aquesta informació aquí: <a href="URL" target="_blank">Reserva de viatges autoguiats</a>.',

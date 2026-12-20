@@ -60,5 +60,5 @@ För varje språk (tyska `de`, spanska `es`, katalanska `ca`):
 
 ## Bra att veta
 
-- Länkarna till bokningssidan i de tyska, spanska och katalanska formulären går till den svenska sidan (`/information/bokningsprocess/`) tills språkens egna sidor finns. Det är avsiktligt.
+- Länkarna i de tyska, spanska och katalanska formulären går till språkets egen sida om bokningsprocessen: `/de/information/buchung/`, `/es/informacion/reserva/` och `/ca/informacio/reserva/`.
 - Svenska och norska meddelandetexter i tabellen ovan är förslag. Har Pär redan en egen formulering, behåll den och byt bara 7 mot 14.

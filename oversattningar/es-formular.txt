@@ -1,5 +1,5 @@
 <h3>Reserva</h3>
-<p>Al completar el formulario de abajo, realiza una reserva. Por eso, antes de continuar, es importante que haya leído cómo reservamos nuestros viajes autoguiados; encontrará esa información aquí: <a href="https://cyklavandra.se/information/bokningsprocess/" target="_blank">Reserva de viajes autoguiados</a>.</p>
+<p>Al completar el formulario de abajo, realiza una reserva. Por eso, antes de continuar, es importante que haya leído cómo reservamos nuestros viajes autoguiados; encontrará esa información aquí: <a href="https://cyklavandra.se/es/informacion/reserva/" target="_blank">Reserva de viajes autoguiados</a>.</p>
 &nbsp;
 <p>La reserva es vinculante si hay plazas disponibles, y un posible cambio de fecha posterior solo se realiza en caso de urgencia y con un recargo. Si no hay plazas, intentaremos encontrarle una alternativa.</p>
 &nbsp;<br>
@@ -164,7 +164,7 @@
 
 [honeypot cyklavandra-sverige timecheck_enabled:true]
 
-[acceptance villkor] He leído y acepto las <a href="https://cyklavandra.se/information/bokningsprocess/" target="_blank">condiciones de reserva</a> y entiendo que la reserva es vinculante. [/acceptance]
+[acceptance villkor] He leído y acepto las <a href="https://cyklavandra.se/es/informacion/reserva/" target="_blank">condiciones de reserva</a> y entiendo que la reserva es vinculante. [/acceptance]
 <br>
 [acceptance gdpr-samtycke] Acepto que guarden mis datos para gestionar la reserva. [/acceptance]
 <br>
