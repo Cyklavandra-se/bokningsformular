@@ -137,6 +137,8 @@ Utseendet (CF7 Skins) väljs per formulär och följer inte med till översättn
 
 **Reskoden på översatta sidor** (sedan 1.25.2): WPML visar det översatta formuläret utan kortkodens `tripcode`. Tillägget läser därför reskoden från sidans kortkod, och om sidan saknar en sådan från den svenska originalsidan. Före 1.25.2 visades alla alternativ på alla språk utom svenska, och mailen fick råa `[cvb-…]`-taggar och värden på kundens språk. Töm cachen efter uppdateringen.
 
+**Tacksidan på kundens språk** (sedan 1.26.0): efter bokningen skickas kunden till tacksidan på samma språk som resans sida. Omdirigeringen ställs in som förut (en adress, till den svenska tacksidan); tillägget byter till översättningen i WPML. Finns ingen översättning används adressen som den är.
+
 **Mailet till oss är alltid på svenska**, även värdena. Väljer kunden t.ex. "Sähköpyörä" i det finska formuläret står det "Elcykel" i mailet till oss, eftersom alternativen räknas efter plats i listan. Bekräftelsen till kunden behåller kundens språk.
 
 ---

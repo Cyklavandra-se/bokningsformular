@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.25.2
+ * Version: 1.26.0
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -237,6 +237,7 @@ final class CV_Bokningsval {
 		add_filter( 'wpcf7_form_elements', array( __CLASS__, 'filter_form_html' ), 20 );
 		add_filter( 'wpcf7_form_elements', array( __CLASS__, 'add_form_css' ), 30 );
 		add_filter( 'wpcf7_posted_data', array( __CLASS__, 'fill_posted_tripcode' ), 5 );
+		add_filter( 'wpcf7_feedback_response', array( __CLASS__, 'translate_redirect' ), 999, 2 );
 		add_filter( 'wpcf7_mail_components', array( __CLASS__, 'filter_mail_components' ), 20 );
 		add_filter( 'wpcf7_mail_tag_replaced', array( __CLASS__, 'swedish_mail_value' ), 20, 4 );
 		add_filter( 'gettext_contact-form-7', array( __CLASS__, 'cf7_missing_translations' ), 10, 2 );
@@ -776,6 +777,76 @@ final class CV_Bokningsval {
 		$tag = self::tag_set( $tag, 'options', $options );
 		$tag = self::tag_set( $tag, 'raw_values', array( $code ) );
 		return self::tag_set( $tag, 'values', array( $code ) );
+	}
+
+	/**
+	 * Tacksidan på kundens språk (Pär, 2026-12-20, 1.26.0). Omdirigeringen efter en bokning
+	 * kommer från Redirection for Contact Form 7 (svaret har redirect[].redirect_url) eller
+	 * CF7 Apps (cf7apps_redirection.redirectTo) och pekar på en fast adress, så alla språk
+	 * hamnade på den svenska tacksidan. Adressen byts mot översättningen (WPML) på samma
+	 * språk som sidan bokningen skickades från. Bara bokningsformuläret (fältet tripcode).
+	 */
+	public static function translate_redirect( $response, $result = null ) {
+		if ( ! is_array( $response ) || ! isset( $_POST['_wpcf7'], $_POST['tripcode'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return $response;
+		}
+		$lang = self::post_language( self::current_post_id() );
+		if ( '' === $lang ) {
+			return $response;
+		}
+		if ( ! empty( $response['redirect'] ) && is_array( $response['redirect'] ) ) {
+			if ( isset( $response['redirect']['redirect_url'] ) ) {
+				$response['redirect']['redirect_url'] = self::translate_url( $response['redirect']['redirect_url'], $lang );
+			} else {
+				foreach ( $response['redirect'] as $k => $action ) {
+					if ( is_array( $action ) && ! empty( $action['redirect_url'] ) ) {
+						$response['redirect'][ $k ]['redirect_url'] = self::translate_url( $action['redirect_url'], $lang );
+					}
+				}
+			}
+		}
+		if ( ! empty( $response['cf7apps_redirection']['redirectTo'] ) && is_array( $response['cf7apps_redirection'] ) ) {
+			$response['cf7apps_redirection']['redirectTo'] = self::translate_url( $response['cf7apps_redirection']['redirectTo'], $lang );
+		}
+		return $response;
+	}
+
+	/** WPML-språket för en sida, t.ex. "ca" eller "en-us"; tom sträng utan WPML. */
+	public static function post_language( $post_id ) {
+		$post_id = (int) $post_id;
+		if ( $post_id <= 0 ) {
+			return '';
+		}
+		$type = function_exists( 'get_post_type' ) ? get_post_type( $post_id ) : '';
+		$lang = apply_filters( 'wpml_element_language_code', null, array( 'element_id' => $post_id, 'element_type' => 'post_' . ( $type ? $type : 'page' ) ) );
+		return is_string( $lang ) ? $lang : '';
+	}
+
+	/**
+	 * Adressen till sidans översättning på språket $lang. Hittas ingen sida eller
+	 * översättning lämnas adressen som den är (frågeparametrar och #ankare följer med).
+	 */
+	public static function translate_url( $url, $lang ) {
+		$url = (string) $url;
+		if ( '' === $url || '' === (string) $lang || ! function_exists( 'url_to_postid' ) ) {
+			return $url;
+		}
+		$plain = html_entity_decode( $url, ENT_QUOTES, 'UTF-8' );
+		$id    = (int) url_to_postid( $plain );
+		if ( $id <= 0 ) {
+			return $url;
+		}
+		$type = function_exists( 'get_post_type' ) ? get_post_type( $id ) : '';
+		$tid  = (int) apply_filters( 'wpml_object_id', $id, $type ? $type : 'page', false, $lang );
+		if ( $tid <= 0 || $tid === $id || ! function_exists( 'get_permalink' ) ) {
+			return $url;
+		}
+		$link = (string) get_permalink( $tid );
+		if ( '' === $link ) {
+			return $url;
+		}
+		$rest = preg_match( '/[?#].*$/s', $plain, $m ) ? $m[0] : '';
+		return $link . $rest;
 	}
 
 	/** Vid inskick med tomt tripcode-fält: reskoden från sidan i mailet och Flamingo. */

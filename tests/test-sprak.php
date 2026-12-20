@@ -271,5 +271,31 @@ ok( 'NL-1' === $p['tripcode'], 'ifyllt fält ändras inte' );
 $_POST = array();
 $GLOBALS['filter_returns'] = array();
 
+echo "\n--- Tacksidan på kundens språk ---\n";
+// url_to_postid (test-import): adresser med /holland/ ger sida 10. get_permalink (test-logik): sida 50 ger Madeira-adressen.
+$GLOBALS['filter_returns'] = array( 'wpml_element_language_code' => 'ca', 'wpml_object_id' => 50 );
+$tack   = 'https://cyklavandra.se/holland/';
+$tack_c = get_permalink( 50 );
+$_POST  = array( '_wpcf7' => '36488', 'tripcode' => 'Österlen', '_wpcf7_container_post' => '901' );
+$r = CV_Bokningsval::translate_redirect( array( 'status' => 'mail_sent', 'redirect' => array( array( 'redirect_url' => $tack, 'type' => 'redirect', 'delay' => 0 ) ) ) );
+ok( $tack_c === $r['redirect'][0]['redirect_url'], 'Redirection for CF7: tacksidans översättning' );
+ok( 'redirect' === $r['redirect'][0]['type'], 'Redirection for CF7: övriga fält orörda' );
+$r = CV_Bokningsval::translate_redirect( array( 'cf7apps_redirection' => array( 'redirectTo' => $tack . '?a=1#x', 'isEnabled' => true ) ) );
+ok( $tack_c . '?a=1#x' === $r['cf7apps_redirection']['redirectTo'], 'CF7 Apps: tacksidans översättning, parametrar följer med' );
+$r = CV_Bokningsval::translate_redirect( array( 'redirect' => array( array( 'redirect_url' => 'https://example.com/annat/' ) ) ) );
+ok( 'https://example.com/annat/' === $r['redirect'][0]['redirect_url'], 'okänd adress lämnas som den är' );
+$GLOBALS['filter_returns']['wpml_object_id'] = 0;
+$r = CV_Bokningsval::translate_redirect( array( 'redirect' => array( array( 'redirect_url' => $tack ) ) ) );
+ok( $tack === $r['redirect'][0]['redirect_url'], 'ingen översättning: adressen som den är' );
+$GLOBALS['filter_returns'] = array( 'wpml_object_id' => 50 );
+$r = CV_Bokningsval::translate_redirect( array( 'redirect' => array( array( 'redirect_url' => $tack ) ) ) );
+ok( $tack === $r['redirect'][0]['redirect_url'], 'utan WPML-språk: orört' );
+$GLOBALS['filter_returns'] = array( 'wpml_element_language_code' => 'ca', 'wpml_object_id' => 50 );
+$_POST = array( '_wpcf7' => '123', '_wpcf7_container_post' => '901' );
+$r = CV_Bokningsval::translate_redirect( array( 'redirect' => array( array( 'redirect_url' => $tack ) ) ) );
+ok( $tack === $r['redirect'][0]['redirect_url'], 'andra formulär (utan tripcode) rörs inte' );
+$_POST = array();
+$GLOBALS['filter_returns'] = array();
+
 echo $fel ? "\n$fel FEL\n" : "\nAlla OK\n";
 exit( $fel ? 1 : 0 );
