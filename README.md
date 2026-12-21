@@ -139,6 +139,8 @@ Utseendet (CF7 Skins) väljs per formulär och följer inte med till översättn
 
 **Tacksidan på kundens språk** (sedan 1.26.0): efter bokningen skickas kunden till tacksidan på samma språk som resans sida. Omdirigeringen ställs in som förut (en adress, till den svenska tacksidan); tillägget byter till översättningen i WPML. Finns ingen översättning används adressen som den är.
 
+**Språket i Mailchimp** (sedan 1.27.0): kryssar kunden i rutan för nyhetsbrevet (`[mc4wp_checkbox]`) sparas kundens språk på kontakten i Mailchimp (Settings → Language), t.ex. English eller Spanish (Spain). Språket tas från resans sida i WPML. Tidigare fick alla svenska. Okända språk lämnas orörda.
+
 **Mailet till oss är alltid på svenska**, även värdena. Väljer kunden t.ex. "Sähköpyörä" i det finska formuläret står det "Elcykel" i mailet till oss, eftersom alternativen räknas efter plats i listan. Bekräftelsen till kunden behåller kundens språk.
 
 ---
