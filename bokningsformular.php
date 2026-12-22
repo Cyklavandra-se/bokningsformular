@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Bokningsformulär
  * Description: Ett bokningsformulär (Contact Form 7) för både cykel- och vandringsresor. Styr vilka cykeltyper, hjälmval och försäkringar som visas för varje resa, utifrån reskoden (tripcode) i kortkoden.
- * Version: 1.26.1
+ * Version: 1.27.1
  * Author: Cykla & Vandra
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -238,6 +238,7 @@ final class CV_Bokningsval {
 		add_filter( 'wpcf7_form_elements', array( __CLASS__, 'add_form_css' ), 30 );
 		add_filter( 'wpcf7_posted_data', array( __CLASS__, 'fill_posted_tripcode' ), 5 );
 		add_filter( 'wpcf7_feedback_response', array( __CLASS__, 'translate_redirect' ), 999, 2 );
+		add_filter( 'mc4wp_integration_contact-form-7_subscriber_data', array( __CLASS__, 'mailchimp_subscriber_language' ) );
 		add_filter( 'wpcf7_mail_components', array( __CLASS__, 'filter_mail_components' ), 20 );
 		add_filter( 'wpcf7_mail_tag_replaced', array( __CLASS__, 'swedish_mail_value' ), 20, 4 );
 		add_filter( 'gettext_contact-form-7', array( __CLASS__, 'cf7_missing_translations' ), 10, 2 );
@@ -814,6 +815,65 @@ final class CV_Bokningsval {
 		// vilken adress som kom in och vad som hände med den.
 		$response['cvb_tacksida'] = self::$redirect_debug ? self::$redirect_debug : array( 'lang' => $lang, 'result' => 'ingen omdirigering i svaret' );
 		return $response;
+	}
+
+	/** WPML-kod (eller dess två första bokstäver) => Mailchimps språkkod. */
+	const MAILCHIMP_LANGUAGES = array(
+		'sv' => 'sv',
+		'no' => 'no',
+		'nb' => 'no',
+		'nn' => 'no',
+		'da' => 'da',
+		'fi' => 'fi',
+		'en' => 'en',
+		'is' => 'is',
+		'ca' => 'ca',
+		'es' => 'es_ES',
+		'de' => 'de',
+	);
+
+	/**
+	 * Kundens språk i Mailchimp när rutan för nyhetsbrevet ([mc4wp_checkbox]) kryssas i
+	 * (Pär, 2026-12-21, 1.27.0). Utan detta fick alla Mailchimps standardspråk (svenska).
+	 * Popupen (MC4WP:s eget formulär) sparar redan språket via LANGUAGE.
+	 */
+	public static function mailchimp_subscriber_language( $subscriber ) {
+		$code = self::mailchimp_language();
+		if ( '' === $code ) {
+			return $subscriber;
+		}
+		if ( is_object( $subscriber ) ) {
+			$subscriber->language = $code;
+		} elseif ( is_array( $subscriber ) ) {
+			$subscriber['language'] = $code;
+		}
+		return $subscriber;
+	}
+
+	/**
+	 * Mailchimps språkkod för inskicket, eller tom sträng. CF7 skickar via REST, där WPML:s
+	 * aktuella språk inte säkert är sidans. Därför i första hand språket för sidan i
+	 * _wpcf7_container_post, sedan formulärets _wpcf7_locale, sist wpml_current_language.
+	 */
+	public static function mailchimp_language() {
+		$candidates = array( self::post_language( self::current_post_id() ) );
+		if ( isset( $_POST['_wpcf7_locale'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$candidates[] = (string) wp_unslash( $_POST['_wpcf7_locale'] ); // phpcs:ignore WordPress.Security.NonceVerification
+		}
+		$candidates[] = (string) apply_filters( 'wpml_current_language', null );
+		foreach ( $candidates as $lang ) {
+			$lang = strtolower( str_replace( '_', '-', trim( (string) $lang ) ) );
+			if ( '' === $lang ) {
+				continue;
+			}
+			if ( isset( self::MAILCHIMP_LANGUAGES[ $lang ] ) ) {
+				return self::MAILCHIMP_LANGUAGES[ $lang ];
+			}
+			$short = substr( $lang, 0, 2 );
+			// Första kända språket avgör. Saknas det i listan lämnas språket orört hellre än att bli fel.
+			return isset( self::MAILCHIMP_LANGUAGES[ $short ] ) ? self::MAILCHIMP_LANGUAGES[ $short ] : '';
+		}
+		return '';
 	}
 
 	/** WPML-språket för en sida, t.ex. "ca" eller "en-us"; tom sträng utan WPML. */

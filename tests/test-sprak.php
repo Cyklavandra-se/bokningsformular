@@ -305,5 +305,34 @@ ok( $tack === $r['redirect'][0]['redirect_url'] && ! isset( $r['cvb_tacksida'] )
 $_POST = array();
 $GLOBALS['filter_returns'] = array();
 
+echo "\n--- Språket i Mailchimp (nyhetsbrevsrutan) ---\n";
+$sub = new stdClass();
+$sub->email_address = 'a@b.se';
+$sub->language      = '';
+$_POST = array( '_wpcf7' => '36488', '_wpcf7_container_post' => '901', '_wpcf7_locale' => 'sv_SE' );
+$GLOBALS['filter_returns'] = array( 'wpml_element_language_code' => 'es', 'wpml_current_language' => 'sv' );
+$r = CV_Bokningsval::mailchimp_subscriber_language( $sub );
+ok( 'es_ES' === $r->language, 'spanska sidan ger es_ES (sidans språk går före locale och WPML:s aktuella språk)' );
+ok( 'a@b.se' === $r->email_address, 'övriga uppgifter orörda' );
+$GLOBALS['filter_returns'] = array( 'wpml_element_language_code' => 'en-us', 'wpml_current_language' => 'sv' );
+ok( 'en' === CV_Bokningsval::mailchimp_language(), 'en-us ger en' );
+$GLOBALS['filter_returns'] = array( 'wpml_element_language_code' => 'no' );
+ok( 'no' === CV_Bokningsval::mailchimp_language(), 'norska ger no' );
+$GLOBALS['filter_returns'] = array( 'wpml_current_language' => 'sv' );
+$_POST = array( '_wpcf7' => '36488', '_wpcf7_container_post' => '0', '_wpcf7_locale' => 'nb_NO' );
+ok( 'no' === CV_Bokningsval::mailchimp_language(), 'utan sida: formulärets locale nb_NO ger no' );
+$_POST = array( '_wpcf7' => '36488', '_wpcf7_locale' => 'de_DE' );
+ok( 'de' === CV_Bokningsval::mailchimp_language(), 'utan sida: de_DE ger de' );
+$_POST = array();
+$GLOBALS['filter_returns'] = array( 'wpml_current_language' => 'ca' );
+ok( 'ca' === CV_Bokningsval::mailchimp_language(), 'bara WPML:s aktuella språk: ca' );
+$GLOBALS['filter_returns'] = array( 'wpml_current_language' => 'fr' );
+$sub->language = 'sv';
+ok( 'sv' === CV_Bokningsval::mailchimp_subscriber_language( $sub )->language, 'okänt språk: orört' );
+$GLOBALS['filter_returns'] = array( 'wpml_current_language' => 'fi' );
+$arr = CV_Bokningsval::mailchimp_subscriber_language( array( 'email_address' => 'x@y.fi' ) );
+ok( 'fi' === $arr['language'], 'array fungerar också' );
+$GLOBALS['filter_returns'] = array();
+
 echo $fel ? "\n$fel FEL\n" : "\nAlla OK\n";
 exit( $fel ? 1 : 0 );
