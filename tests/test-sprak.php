@@ -291,9 +291,17 @@ $GLOBALS['filter_returns'] = array( 'wpml_object_id' => 50 );
 $r = CV_Bokningsval::translate_redirect( array( 'redirect' => array( array( 'redirect_url' => $tack ) ) ) );
 ok( $tack === $r['redirect'][0]['redirect_url'], 'utan WPML-språk: orört' );
 $GLOBALS['filter_returns'] = array( 'wpml_element_language_code' => 'ca', 'wpml_object_id' => 50 );
+$r = CV_Bokningsval::translate_redirect( array( 'redirect' => array( array( 'redirect_url' => 'https://cyklavandra.se/tack/' ) ) ) );
+ok( 'https://cyklavandra.se/tack/' === $r['redirect'][0]['redirect_url'] && 'ingen översättning hittades' === $r['cvb_tacksida']['result'], 'sidan hittas inte: orört, och svaret säger varför' );
+$GLOBALS['filter_returns']['wpml_permalink'] = 'https://cyklavandra.se/ca/gracies/';
+$r = CV_Bokningsval::translate_redirect( array( 'cf7apps_redirection' => array( 'redirectTo' => 'https://cyklavandra.se/tack/' ) ) );
+ok( 'https://cyklavandra.se/ca/gracies/' === $r['cf7apps_redirection']['redirectTo'], 'reserv: wpml_permalink när sidan inte hittas' );
+$r = CV_Bokningsval::translate_redirect( array( 'status' => 'mail_sent' ) );
+ok( 'ingen omdirigering i svaret' === $r['cvb_tacksida']['result'], 'utan omdirigering: svaret säger det' );
+unset( $GLOBALS['filter_returns']['wpml_permalink'] );
 $_POST = array( '_wpcf7' => '123', '_wpcf7_container_post' => '901' );
 $r = CV_Bokningsval::translate_redirect( array( 'redirect' => array( array( 'redirect_url' => $tack ) ) ) );
-ok( $tack === $r['redirect'][0]['redirect_url'], 'andra formulär (utan tripcode) rörs inte' );
+ok( $tack === $r['redirect'][0]['redirect_url'] && ! isset( $r['cvb_tacksida'] ), 'andra formulär (utan tripcode) rörs inte' );
 $_POST = array();
 $GLOBALS['filter_returns'] = array();
 
