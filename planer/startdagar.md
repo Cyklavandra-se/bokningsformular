@@ -27,7 +27,14 @@ men inte spärra veckodagar.
    dagar mot tillägg syns gråare med en förklaring, övriga är spärrade. Med tre dagar i veckan
    eller `mot tillägg` blir en lista för lång (90–200 datum).
 
-## Fliken Startdagar (förslag)
+## Fliken Startdagar
+
+Fliken finns sedan 2026-12-30 i Booking Codes, med 61 rader från genomgången i
+`planer/startdagar-resor.md`. Kolumnerna: Tripcode, Resans namn, Från, Till, Startdagar, Andra
+dagar, Kommentar, Står under priset (ja/delvis/nej; bara som kontroll av sidorna). Från och Till är
+text (ÅÅÅÅ-MM-DD) och tomma där säsongen bara står i prislistan.
+
+Ursprungligt förslag:
 
 | Tripcode | Från | Till | Startdagar | Andra dagar | Kommentar |
 |---|---|---|---|---|---|
